@@ -1,9 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { profile, skills, experiences, education } from "@/data/profile";
 import { projects, type Project } from "@/data/projects";
-import { processSteps, docContents } from "@/data/engineering";
+import {
+  processSteps,
+  docContents,
+  sqlTables,
+  sqlProcedures,
+} from "@/data/engineering";
+import { aiProjects, type Shot } from "@/data/ai";
+import { webProjects } from "@/data/web";
 import ProjectModal from "@/components/ProjectModal";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -20,9 +27,9 @@ export default function Page() {
       <Divider />
       <About />
       <Divider />
-      <Process />
+      <Projects onOpen={setActive} />
       <Divider />
-      <Dashboards onOpen={setActive} />
+      <Process />
       <Divider />
       <ExperienceSection />
       <Divider />
@@ -92,12 +99,11 @@ function Nav() {
 function Hero() {
   return (
     <section
-      id="sobre"
       className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 pt-20 sm:pt-28 md:grid-cols-[1fr_auto]"
     >
       <div className="animate-fade-up">
         <p className="font-mono text-sm text-accent">
-          {"// SELECT * FROM analista WHERE foco = 'dados';"}
+          {"// SELECT * FROM"}
         </p>
         <h1 className="mt-6 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
           Guilherme
@@ -106,7 +112,7 @@ function Hero() {
           <span className="cursor-blink ml-2 text-accent">_</span>
         </h1>
         <p className="mt-5 font-mono text-lg text-accent-soft">
-          Analista de Dados · Power BI · SQL Server · Python
+          {profile.headline} · {profile.subheadline}
         </p>
         <p className="mt-6 max-w-xl leading-relaxed text-muted">
           {profile.about}
@@ -201,7 +207,7 @@ function TechStack() {
 /* ---------------- About / Expertise ---------------- */
 function About() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
+    <section id="sobre" className="mx-auto max-w-6xl px-6 py-20">
       <SectionTitle
         num="01"
         comment="// quem_sou"
@@ -256,142 +262,332 @@ function Process() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-20">
       <SectionTitle
-        num="02"
+        num="03"
         comment="// processo_&_documentação"
         title="Do dado bruto à decisão"
-        desc="Mais do que montar dashboards, eu organizo o dado de ponta a ponta — e documento cada etapa. A documentação técnica do dado é parte da minha entrega, não um extra."
+        desc="Organizo o dado de ponta a ponta e documento cada etapa — a engenharia e a documentação técnica fazem parte da entrega, não são um extra."
       />
 
       {/* storytelling do processo */}
-      <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-3">
         {processSteps.map((s) => (
-          <div key={s.n} className="group bg-surface p-6">
+          <div key={s.n} className="bg-surface p-5">
             <div className="flex items-baseline gap-3">
               <span className="font-mono text-sm text-accent">{s.n}</span>
               <span className="h-px flex-1 bg-accent/20" />
             </div>
-            <h3 className="mt-3 text-lg font-semibold">{s.name}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{s.desc}</p>
+            <h3 className="mt-2.5 font-semibold">{s.name}</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.desc}</p>
           </div>
         ))}
       </div>
 
-      {/* destaque: documentação como entregável */}
-      <div className="mt-8 grid items-start gap-8 rounded-2xl border border-[var(--border)] bg-surface p-7 sm:p-9 lg:grid-cols-[1fr_1.1fr]">
-        <div>
-          <p className="eyebrow">{"// entregável"}</p>
-          <h3 className="mt-3 text-2xl font-bold tracking-tight">
-            Documentação técnica do dado
-          </h3>
-          <p className="mt-4 leading-relaxed text-muted">
-            Todo painel que entrego vem com um documento que conta a história
-            completa dos dados: de onde vêm, o que significam, como foram
-            modelados e como cada indicador é calculado. Isso dá{" "}
-            <span className="text-foreground">rastreabilidade</span>,{" "}
-            <span className="text-foreground">confiança no número</span> e{" "}
-            <span className="text-foreground">autonomia</span> para quem usa o
-            painel depois.
-          </p>
-        </div>
+      {/* entregáveis técnicos — compacto (detalhe no hover de cada chip) */}
+      <div className="mt-6 rounded-2xl border border-[var(--border)] bg-surface p-6 sm:p-8">
+        <p className="eyebrow">{"// entregáveis_técnicos"}</p>
+        <h3 className="mt-3 text-2xl font-bold tracking-tight">
+          A engenharia por trás do painel
+        </h3>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+          Estruturo a camada de dados no SQL Server (do bruto ao modelo
+          dimensional) com{" "}
+          <span className="text-foreground">procedures</span> que deixam o ETL
+          repetível e auditável — e entrego cada painel com{" "}
+          <span className="text-foreground">documentação técnica</span> completa,
+          dando rastreabilidade e autonomia ao time.
+        </p>
 
-        <div className="grid gap-px overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2">
-          {docContents.map((d) => (
-            <div key={d.title} className="bg-surface p-4">
-              <div className="flex items-start gap-2.5">
-                <span className="mt-0.5 text-accent-2">▹</span>
-                <div>
-                  <p className="text-sm font-medium">{d.title}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-muted">
-                    {d.desc}
-                  </p>
-                </div>
-              </div>
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          {/* camada de dados (SQL) */}
+          <div>
+            <p className="font-mono text-sm text-accent">
+              {"// camada_de_dados_·_sql_server"}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {sqlTables.map((t) => (
+                <span
+                  key={t.name}
+                  title={t.desc}
+                  className="cursor-default rounded-md border border-[var(--border)] bg-background px-2.5 py-1 font-mono text-xs"
+                >
+                  <span className="text-accent-soft">{t.name}</span>
+                  <span className="text-muted"> · {t.layer}</span>
+                </span>
+              ))}
+              {sqlProcedures.map((p) => (
+                <span
+                  key={p.name}
+                  title={p.desc}
+                  className="cursor-default rounded-md border border-[var(--border)] px-2.5 py-1 font-mono text-xs text-muted"
+                >
+                  <span className="text-accent-2">▸</span> {p.name}
+                </span>
+              ))}
             </div>
-          ))}
+          </div>
+
+          {/* documentação técnica (chips) */}
+          <div>
+            <p className="font-mono text-sm text-accent">
+              {"// documentação_técnica"}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {docContents.map((d) => (
+                <span
+                  key={d.title}
+                  title={d.desc}
+                  className="cursor-default rounded-md border border-[var(--border)] px-2.5 py-1 font-mono text-xs text-foreground"
+                >
+                  {d.title}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-/* ---------------- Dashboards ---------------- */
-function Dashboards({ onOpen }: { onOpen: (p: Project) => void }) {
+/* ---------------- Projetos (Power BI + IA + Web) ---------------- */
+const cardClass =
+  "group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-surface text-left transition hover:-translate-y-1 hover:border-accent/40";
+
+function CardCover({
+  preview,
+  accent,
+  badge,
+  logo,
+}: {
+  preview: string;
+  accent: string;
+  badge: string;
+  logo?: string;
+}) {
+  return (
+    <div
+      className={`relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br ${accent}`}
+    >
+      <img
+        src={preview}
+        alt={`${badge} — preview`}
+        className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+      />
+      {logo && (
+        <img
+          src={logo}
+          alt=""
+          className="absolute bottom-3 left-4 h-6 drop-shadow-lg"
+        />
+      )}
+      <span className="absolute right-3 top-3 rounded-full border border-accent/30 bg-background/70 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-accent-soft">
+        {badge}
+      </span>
+    </div>
+  );
+}
+
+function CardBody({
+  category,
+  title,
+  summary,
+  kpis,
+  stack,
+  cta,
+}: {
+  category: string;
+  title: string;
+  summary: string;
+  kpis: { label: string; value: string }[];
+  stack: string[];
+  cta: string;
+}) {
+  return (
+    <div className="flex flex-1 flex-col p-5">
+      <p className="eyebrow">{category}</p>
+      <h3 className="mt-2 text-xl font-semibold">{title}</h3>
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{summary}</p>
+      <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--border)]">
+        {kpis.map((k) => (
+          <div key={k.label} className="bg-surface p-2.5">
+            <p className="font-mono text-sm font-semibold text-foreground">
+              {k.value}
+            </p>
+            <p className="mt-0.5 text-[10px] leading-tight text-muted">
+              {k.label}
+            </p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {stack.map((s) => (
+          <span
+            key={s}
+            className="rounded border border-[var(--border)] px-2 py-0.5 font-mono text-[11px] text-muted"
+          >
+            {s}
+          </span>
+        ))}
+      </div>
+      <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-sm font-medium text-accent">
+        {cta}
+        <span className="transition group-hover:translate-x-1">→</span>
+      </span>
+    </div>
+  );
+}
+
+function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
+  // carrossel de telas dos projetos de IA (null = fechado)
+  const [gallery, setGallery] = useState<{ shots: Shot[]; index: number } | null>(null);
+
+  const close = useCallback(() => setGallery(null), []);
+  const go = useCallback(
+    (dir: number) =>
+      setGallery((g) =>
+        g ? { ...g, index: (g.index + dir + g.shots.length) % g.shots.length } : g,
+      ),
+    [],
+  );
+
+  useEffect(() => {
+    if (!gallery) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight") go(1);
+      else if (e.key === "ArrowLeft") go(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [gallery, close, go]);
+
   return (
     <section id="projetos" className="mx-auto max-w-6xl px-6 py-20">
       <SectionTitle
-        num="03"
-        comment="// dashboards"
-        title="Projetos Power BI"
-        desc="Dashboards interativos sobre SQL Server. Clique para abrir o relatório."
+        num="02"
+        comment="// projetos"
+        title="Projetos"
+        desc="Dashboards de Power BI, engenharia de IA e aplicações web. Clique para abrir o relatório, ver as telas ou acessar o site."
       />
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p, i) => (
-          <button
-            key={p.id}
-            onClick={() => onOpen(p)}
-            className="group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-surface text-left transition hover:-translate-y-1 hover:border-accent/40"
-          >
-            <div
-              className={`relative flex h-32 items-center justify-center bg-gradient-to-br ${p.accent}`}
-            >
-              <span className="font-mono text-5xl font-bold text-foreground/15">
-                0{i + 1}
-              </span>
-              <svg
-                className="absolute"
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path
-                  d="M4 20V10M10 20V4M16 20v-8M22 20H2"
-                  stroke="var(--accent)"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span className="absolute right-3 top-3 rounded-full border border-[var(--border)] bg-background/60 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted">
-                {p.embedUrl ? "● ao vivo" : "preview"}
-              </span>
-            </div>
-            <div className="flex flex-1 flex-col p-5">
-              <p className="eyebrow">{p.category}</p>
-              <h3 className="mt-2 text-xl font-semibold">{p.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
-                {p.summary}
-              </p>
-              <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--border)]">
-                {p.kpis.map((k) => (
-                  <div key={k.label} className="bg-surface p-2.5">
-                    <p className="font-mono text-sm font-semibold text-foreground">
-                      {k.value}
-                    </p>
-                    <p className="mt-0.5 text-[10px] leading-tight text-muted">
-                      {k.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {p.stack.map((s) => (
-                  <span
-                    key={s}
-                    className="rounded border border-[var(--border)] px-2 py-0.5 font-mono text-[11px] text-muted"
-                  >
-                    {s}
-                  </span>
-                ))}
-              </div>
-              <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-sm font-medium text-accent">
-                {"> abrir_dashboard"}
-                <span className="transition group-hover:translate-x-1">→</span>
-              </span>
-            </div>
+        {/* Power BI — abre o relatório no modal */}
+        {projects.map((p) => (
+          <button key={p.id} onClick={() => onOpen(p)} className={cardClass}>
+            <CardCover preview={p.preview ?? "/dashboards/suprimentos-preview.png"} accent={p.accent} badge="Power BI" />
+            <CardBody
+              category={p.category}
+              title={p.title}
+              summary={p.summary}
+              kpis={p.kpis}
+              stack={p.stack}
+              cta="> abrir_dashboard"
+            />
           </button>
         ))}
+
+        {/* IA — abre a galeria de telas */}
+        {aiProjects.map((p) => (
+          <button
+            key={p.id}
+            onClick={() => setGallery({ shots: p.shots, index: 0 })}
+            className={cardClass}
+          >
+            <CardCover preview={p.preview} accent={p.accent} badge="IA" logo={p.logo} />
+            <CardBody
+              category={p.category}
+              title={p.title}
+              summary={p.summary}
+              kpis={p.kpis}
+              stack={p.stack}
+              cta="> ver_telas"
+            />
+          </button>
+        ))}
+
+        {/* Web — abre o site ao vivo */}
+        {webProjects.map((p) => (
+          <a key={p.id} href={p.href} target="_blank" rel="noreferrer" className={cardClass}>
+            <CardCover preview={p.preview} accent={p.accent} badge="Web" />
+            <CardBody
+              category={p.category}
+              title={p.title}
+              summary={p.summary}
+              kpis={p.kpis}
+              stack={p.stack}
+              cta="> abrir_site"
+            />
+          </a>
+        ))}
       </div>
+
+      {/* carrossel de screenshots (projetos de IA) */}
+      {gallery && (
+        <div
+          onClick={close}
+          className="fixed inset-0 z-[60] flex flex-col items-center justify-center gap-4 bg-black/85 p-6 backdrop-blur-sm sm:p-10"
+        >
+          <button
+            type="button"
+            onClick={close}
+            aria-label="Fechar"
+            className="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-full border border-[var(--border)] bg-surface text-muted transition hover:text-accent"
+          >
+            ✕
+          </button>
+
+          {/* setas */}
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); go(-1); }}
+            aria-label="Anterior"
+            className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[var(--border)] bg-surface/90 text-lg text-foreground transition hover:border-accent/50 hover:text-accent sm:left-6"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); go(1); }}
+            aria-label="Próxima"
+            className="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-[var(--border)] bg-surface/90 text-lg text-foreground transition hover:border-accent/50 hover:text-accent sm:right-6"
+          >
+            ›
+          </button>
+
+          <img
+            src={gallery.shots[gallery.index].src}
+            alt={gallery.shots[gallery.index].caption}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[74vh] w-auto max-w-full rounded-lg border border-[var(--border)] shadow-2xl"
+          />
+
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex flex-col items-center gap-3"
+          >
+            <p className="max-w-2xl text-center text-sm text-muted">
+              {gallery.shots[gallery.index].caption}
+            </p>
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-xs text-muted">
+                {gallery.index + 1} / {gallery.shots.length}
+              </span>
+              <div className="flex gap-1.5">
+                {gallery.shots.map((s, i) => (
+                  <button
+                    key={s.src}
+                    type="button"
+                    aria-label={`Ir para tela ${i + 1}`}
+                    onClick={() => setGallery((g) => (g ? { ...g, index: i } : g))}
+                    className={`h-2 w-2 rounded-full transition ${
+                      i === gallery.index ? "bg-accent" : "bg-[var(--border)] hover:bg-muted"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -423,6 +619,17 @@ function ExperienceSection() {
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
               {e.description}
             </p>
+            {e.link && (
+              <a
+                href={e.link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 font-mono text-sm font-medium text-accent transition hover:text-accent-soft"
+              >
+                {e.link.label}
+                <span className="transition group-hover:translate-x-1">↗</span>
+              </a>
+            )}
           </div>
         ))}
       </div>

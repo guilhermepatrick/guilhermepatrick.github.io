@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="Inter, system-ui, sans-serif">
+<defs><radialGradient id="bg" cx="50%" cy="35%" r="85%"><stop offset="0%" stop-color="#13131c"/><stop offset="100%" stop-color="#0b0b12"/></radialGradient>
+<marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#9a9cb0"/></marker></defs>
+<rect width="1200" height="620" fill="url(#bg)"/>
+<text x="40" y="46" font-size="13" fill="#c4a7e7" font-family="monospace">// como_o_graphrag-db_funciona</text>
+<text x="40" y="74" font-size="21" font-weight="800" fill="#e8e9f5">Do código ao grafo — do grafo à resposta da IA</text>
+<text x="40" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">1 · INDEXAÇÃO</text>
+<text x="360" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">2 · KNOWLEDGE BASE</text>
+<text x="760" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">3 · RECUPERAÇÃO &amp; RESPOSTA</text>
+<text x="360" y="476" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">4 · CONSUMIDORES</text>
+<rect x="40" y="128" width="250" height="64" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="40" y="128" width="4" height="64" rx="2" fill="#7c93ff"/>
+<text x="58" y="155" font-size="15.5" font-weight="700" fill="#e8e9f5">Repositórios GitHub</text>
+<text x="58" y="177" font-size="12.5" fill="#9a9cb0">código + docs · todos os meus repos</text>
+<line x1="165" y1="192" x2="165" y2="228" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="40" y="228" width="250" height="92" rx="12" fill="#16161f" stroke="#c4a7e7" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="40" y="228" width="4" height="92" rx="2" fill="#c4a7e7"/>
+<text x="58" y="255" font-size="15.5" font-weight="700" fill="#e8e9f5">graphify</text>
+<text x="58" y="277" font-size="12.5" fill="#9a9cb0">AST + subagentes LLM</text>
+<text x="58" y="296" font-size="12.5" fill="#9a9cb0">extrai nós + [[links]] · Louvain</text>
+<line x1="165" y1="320" x2="165" y2="356" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="40" y="356" width="250" height="64" rx="12" fill="#16161f" stroke="#c4a7e7" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="40" y="356" width="4" height="64" rx="2" fill="#c4a7e7"/>
+<text x="58" y="383" font-size="15.5" font-weight="700" fill="#e8e9f5">graphify-out/</text>
+<text x="58" y="405" font-size="12.5" fill="#9a9cb0">nós .md + arestas [[links]]</text>
+<rect x="360" y="128" width="340" height="64" rx="12" fill="#16161f" stroke="#f6c177" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="360" y="128" width="4" height="64" rx="2" fill="#f6c177"/>
+<text x="378" y="155" font-size="15.5" font-weight="700" fill="#e8e9f5">Webhook GitHub</text>
+<text x="378" y="177" font-size="12.5" fill="#9a9cb0">push → ingest() · reindex automática</text>
+<line x1="530" y1="192" x2="530" y2="268" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="530.0" y="223.0" font-size="11" fill="#9a9cb0" text-anchor="middle">ingest()</text>
+<rect x="360" y="268" width="340" height="168" rx="12" fill="#16161f" stroke="#54d6c2" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="360" y="268" width="4" height="168" rx="2" fill="#54d6c2"/>
+<text x="378" y="295" font-size="15.5" font-weight="700" fill="#e8e9f5">graphrag-db · pgvector</text>
+<text x="378" y="317" font-size="12.5" fill="#9a9cb0">1 nó = 1 row · edges em JSONB</text>
+<text x="378" y="336" font-size="12.5" fill="#9a9cb0">embedding vector(768d) — nomic-embed-text</text>
+<text x="378" y="355" font-size="12.5" fill="#9a9cb0">índice HNSW (similaridade cosseno)</text>
+<text x="378" y="374" font-size="12.5" fill="#9a9cb0">ingest incremental: hash + prune de órfãos</text>
+<line x1="290" y1="388" x2="360" y2="388" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="760" y="150" width="400" height="118" rx="12" fill="#16161f" stroke="#eb6f92" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="760" y="150" width="4" height="118" rx="2" fill="#eb6f92"/>
+<text x="778" y="177" font-size="15.5" font-weight="700" fill="#e8e9f5">search(query)</text>
+<text x="778" y="199" font-size="12.5" fill="#9a9cb0">busca vetorial (pgvector)</text>
+<text x="778" y="218" font-size="12.5" fill="#9a9cb0">+ expansão 1-hop pelos edges</text>
+<text x="778" y="237" font-size="12.5" fill="#9a9cb0">multi-hop vira travessia, não só similaridade</text>
+<line x1="700" y1="330" x2="760" y2="250" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="960" y1="268" x2="960" y2="318" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="760" y="318" width="400" height="92" rx="12" fill="#16161f" stroke="#f6c177" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="760" y="318" width="4" height="92" rx="2" fill="#f6c177"/>
+<text x="778" y="345" font-size="15.5" font-weight="700" fill="#e8e9f5">LLM — Claude / Ollama (VPS)</text>
+<text x="778" y="367" font-size="12.5" fill="#9a9cb0">build_context() → prompt enxuto</text>
+<text x="778" y="386" font-size="12.5" fill="#9a9cb0">resposta ancorada no grafo (sem alucinação)</text>
+<rect x="360" y="488" width="380" height="84" rx="12" fill="#16161f" stroke="#c4a7e7" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="360" y="488" width="4" height="84" rx="2" fill="#c4a7e7"/>
+<text x="378" y="515" font-size="15.5" font-weight="700" fill="#e8e9f5">Chatbot RAG (uaiagents)</text>
+<text x="378" y="537" font-size="12.5" fill="#9a9cb0">pergunta em linguagem natural</text>
+<text x="378" y="556" font-size="12.5" fill="#9a9cb0">ex.: catálogo de repos mapeados (32ms)</text>
+<rect x="760" y="488" width="400" height="84" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="760" y="488" width="4" height="84" rx="2" fill="#7c93ff"/>
+<text x="778" y="515" font-size="15.5" font-weight="700" fill="#e8e9f5">Agente Telegram</text>
+<text x="778" y="537" font-size="12.5" fill="#9a9cb0">perguntas via bot</text>
+<text x="778" y="556" font-size="12.5" fill="#9a9cb0">+ avisos automáticos de sync</text>
+<line x1="880" y1="410" x2="700" y2="488" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="960" y1="410" x2="960" y2="488" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+</svg>

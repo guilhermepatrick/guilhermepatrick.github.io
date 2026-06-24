@@ -60,3 +60,47 @@ export const docContents: { title: string; desc: string }[] = [
     desc: "Como navegar e o que cada visual entrega.",
   },
 ];
+
+// Camada de dados no SQL Server: como as tabelas são organizadas por camada.
+export const sqlTables: { name: string; layer: string; desc: string }[] = [
+  {
+    name: "stg_*",
+    layer: "Staging",
+    desc: "Cópia bruta da origem, sem transformação — ponto de entrada e auditoria da carga.",
+  },
+  {
+    name: "dim_*",
+    layer: "Dimensão",
+    desc: "Tabelas descritivas (cliente, produto, calendário) com chave substituta para o modelo estrela.",
+  },
+  {
+    name: "fato_*",
+    layer: "Fato",
+    desc: "Métricas e eventos do negócio no grão correto, ligados às dimensões por chave.",
+  },
+  {
+    name: "vw_*",
+    layer: "View",
+    desc: "Camada de consumo que entrega o dado já tratado e nomeado para o Power BI.",
+  },
+];
+
+// Stored procedures que orquestram a carga (ETL) de ponta a ponta.
+export const sqlProcedures: { name: string; desc: string }[] = [
+  {
+    name: "usp_load_staging",
+    desc: "Carrega as tabelas de staging a partir das fontes, registrando volume e horário da execução.",
+  },
+  {
+    name: "usp_build_dim",
+    desc: "Atualiza as dimensões com tratamento de chaves e controle de histórico.",
+  },
+  {
+    name: "usp_build_fato",
+    desc: "Recalcula a tabela fato com carga incremental por período.",
+  },
+  {
+    name: "usp_run_etl",
+    desc: "Orquestra a pipeline ponta a ponta dentro de transação, com tratamento de erros.",
+  },
+];

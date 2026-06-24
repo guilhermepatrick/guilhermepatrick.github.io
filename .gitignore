@@ -40,6 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# dados confidenciais de cliente (.pbix + documentação) — NÃO commitar
-/dashboards/
+# dados confidenciais de cliente (.pbix, Excel, docs de trabalho) — NÃO commitar
+/docs/
 *.pbix
+*.xlsx
