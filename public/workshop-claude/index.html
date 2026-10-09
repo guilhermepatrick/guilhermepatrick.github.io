@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>WorkShop &mdash; Claud&atilde;o mode: Skills, Context &amp; Code</title>
+  <link rel="icon" href="imgs/logo-bamaq.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main class="deck" id="deck">
+
+    <!-- ============ SLIDE 1 — CAPA ============ -->
+    <section class="slide slide--cover" data-slide="1">
+      <div class="cover__bg" aria-hidden="true">
+        <span class="blob blob--a"></span>
+        <span class="blob blob--b"></span>
+        <div class="grid-lines"></div>
+      </div>
+
+      <div class="cover__content">
+        <header class="cover__brand">
+          <img src="imgs/logo-bamaq-white.svg" alt="Grupo Bamaq" class="cover__logo">
+          <div class="cover__brand-text">
+            <strong>GRUPO BAMAQ</strong>
+            <span>Automa&ccedil;&atilde;o &amp; RPA</span>
+          </div>
+        </header>
+
+        <div class="cover__main">
+          <p class="cover__eyebrow">WorkShop interno</p>
+          <h1 class="cover__title">
+            Claud&atilde;o mode
+          </h1>
+          <p class="cover__subtitle">
+            <span>Skills</span><i>&middot;</i><span>Context</span><i>&middot;</i><span>Code</span>
+          </p>
+          <div class="cover__rule"></div>
+          <p class="cover__desc">
+            Como transformar o Claude em um time inteiro &mdash; e fazer ele trabalhar
+            do jeito que a Bamaq trabalha.
+          </p>
+        </div>
+
+        <footer class="cover__footer">
+          <div class="cover__meta">
+            <span class="cover__meta-label">Apresentado por</span>
+            <span class="cover__meta-value">Guilherme Patrick</span>
+          </div>
+          <div class="cover__meta cover__meta--right">
+            <span class="cover__meta-label">Data</span>
+            <span class="cover__meta-value">01 / 10 / 2026</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+
+    <!-- ============ SLIDE 2 — COMO O TOKEN É CONSUMIDO ============ -->
+    <section class="slide slide--tokens" data-slide="2">
+      <header class="slide__head">
+        <div class="slide__head-left">
+          <p class="slide__eyebrow">00 &mdash; Antes de tudo</p>
+          <h2 class="slide__title">Como o token &eacute; consumido</h2>
+          <p class="slide__lead">
+            Todo o resto do workshop &eacute; sobre gastar menos e gastar melhor.
+            Antes, entender <b>para onde o token vai</b>.
+          </p>
+        </div>
+        <img src="imgs/logo-bamaq-white.svg" alt="Bamaq" class="slide__logo">
+      </header>
+
+      <div class="tk">
+
+        <!-- ---------- a conversa reenviada ---------- -->
+        <figure class="tk__chart">
+          <p class="tk__label">o que vai em cada mensagem &mdash; dentro da janela de contexto</p>
+
+          <div class="tk__rows">
+            <div class="tk__row">
+              <span class="tk__turn">msg 1</span>
+              <div class="tk__track">
+                <span class="tk__seg tk__seg--fix" style="width:10%"></span><span class="tk__seg tk__seg--new" style="width:3%"></span><span class="tk__seg tk__seg--out" style="width:4%"></span>
+              </div>
+            </div>
+            <div class="tk__row">
+              <span class="tk__turn">msg 2</span>
+              <div class="tk__track">
+                <span class="tk__seg tk__seg--fix" style="width:10%"></span><span class="tk__seg tk__seg--hist" style="width:7%"></span><span class="tk__seg tk__seg--new" style="width:3%"></span><span class="tk__seg tk__seg--out" style="width:4%"></span>
+              </div>
+            </div>
+            <div class="tk__row">
+              <span class="tk__turn">msg 3</span>
+              <div class="tk__track">
+                <span class="tk__seg tk__seg--fix" style="width:10%"></span><span class="tk__seg tk__seg--hist" style="width:24%"><em>+ log lido</em></span><span class="tk__seg tk__seg--new" style="width:3%"></span><span class="tk__seg tk__seg--out" style="width:4%"></span>
+              </div>
+            </div>
+            <div class="tk__row">
+              <span class="tk__turn">msg 4</span>
+              <div class="tk__track">
+                <span class="tk__seg tk__seg--fix" style="width:10%"></span><span class="tk__seg tk__seg--hist" style="width:41%"></span><span class="tk__seg tk__seg--new" style="width:3%"></span><span class="tk__seg tk__seg--out" style="width:4%"></span>
+              </div>
+            </div>
+            <span class="tk__cut" aria-hidden="true"><i>50%</i></span>
+          </div>
+
+          <ul class="tk__legend">
+            <li><span class="tk__dot tk__seg--fix"></span>Fixo: sistema, tools, <code>CLAUDE.md</code>, lista de skills</li>
+            <li><span class="tk__dot tk__seg--hist"></span>Hist&oacute;rico: mensagens, arquivos lidos, sa&iacute;das de comando</li>
+            <li><span class="tk__dot tk__seg--new"></span>Sua mensagem nova</li>
+            <li><span class="tk__dot tk__seg--out"></span>Resposta (sa&iacute;da)</li>
+          </ul>
+
+          <figcaption class="tk__caption">
+            O modelo n&atilde;o tem mem&oacute;ria: <b>cada mensagem reenvia a conversa inteira</b>.
+            A 4&ordf; mensagem paga tudo o que veio antes &mdash; inclusive aquele log enorme.
+          </figcaption>
+        </figure>
+
+        <!-- ---------- as regras do jogo ---------- -->
+        <div class="tk__facts">
+          <article class="tk__fact">
+            <h3 class="tk__fact-title">Token &asymp; peda&ccedil;o de palavra</h3>
+            <p class="tk__fact-desc">Uns 4 caracteres em ingl&ecirc;s. Portugu&ecirc;s, acento e c&oacute;digo quebram em mais peda&ccedil;os &mdash; gastam mais.</p>
+          </article>
+          <article class="tk__fact">
+            <h3 class="tk__fact-title">Sa&iacute;da custa ~5&times; a entrada</h3>
+            <p class="tk__fact-desc">Cada token que o Claude escreve vale por uns cinco que ele l&ecirc;. Resposta prolixa &eacute; o gasto mais caro.</p>
+          </article>
+          <article class="tk__fact">
+            <h3 class="tk__fact-title">O que repete sai mais barato</h3>
+            <p class="tk__fact-desc">Prompt caching: o come&ccedil;o igual da conversa &eacute; relido por ~10% do pre&ccedil;o &mdash; enquanto o cache est&aacute; quente.</p>
+          </article>
+          <article class="tk__fact">
+            <h3 class="tk__fact-title">Dois limites diferentes</h3>
+            <p class="tk__fact-desc"><b>Janela de contexto</b> (o <code>ctx:%</code>) e <b>cota do plano</b>, por janela de 5h e semanal (o <code>usage:%</code>). <code>/context</code> mostra o que est&aacute; ocupando.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- ---------- o que o resto do workshop ataca ---------- -->
+      <div class="tk__map">
+        <p class="tk__label">o que vem a seguir ataca cada ponto</p>
+        <ul class="tk__levers">
+          <li><b>/graphify</b> l&ecirc; menos arquivo</li>
+          <li><b>/caveman</b> escreve menos sa&iacute;da</li>
+          <li><b>Skills</b> carregam s&oacute; quando o assunto aparece</li>
+          <li><b>Subagentes</b> trabalham em contexto separado</li>
+          <li><b>next-session + /clear</b> o hist&oacute;rico n&atilde;o acumula</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ============ SLIDE 3 — O SETUP ============ -->
+    <section class="slide slide--content" data-slide="3">
+      <header class="slide__head">
+        <div class="slide__head-left">
+          <p class="slide__eyebrow">01 &mdash; O setup</p>
+          <h2 class="slide__title">O que t&aacute; rodando por tr&aacute;s</h2>
+          <p class="slide__lead">
+            N&atilde;o &eacute; &ldquo;o Claude &eacute; bom&rdquo;. &Eacute; configura&ccedil;&atilde;o. Tr&ecirc;s pe&ccedil;as que fazem a diferen&ccedil;a no dia a dia.
+          </p>
+        </div>
+        <img src="imgs/logo-bamaq-white.svg" alt="Bamaq" class="slide__logo">
+      </header>
+
+      <div class="cards">
+
+        <!-- graphify -->
+        <article class="card">
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="17" r="2.4"/>
+                <circle cx="19" cy="17" r="2.4"/><circle cx="12" cy="12.5" r="1.6"/>
+                <path d="M12 7.4v3.5M10.7 13.6 6.6 15.6M13.3 13.6l4.1 2"/>
+              </svg>
+            </span>
+            <span class="card__tag card__tag--on">uso di&aacute;rio</span>
+          </div>
+
+          <h3 class="card__name">/graphify</h3>
+          <p class="card__kind">Skill &middot; grafo de conhecimento</p>
+          <p class="card__pitch">
+            Transforma uma pasta inteira (c&oacute;digo, docs, PDF, v&iacute;deo) num grafo navegável e consult&aacute;vel. O Claude para de ler arquivo por
+            arquivo e passa a <b>consultar o mapa</b>.
+          </p>
+          <ul class="card__list">
+            <li><code>/graphify .</code> &rarr; HTML interativo + JSON + relat&oacute;rio</li>
+            <li><code>query</code> / <code>path</code> / <code>explain</code> em vez de ca&ccedil;ar arquivo</li>
+            <li>Trilha honesta: <em>EXTRACTED / INFERRED / AMBIGUOUS</em></li>
+            <li>Persiste entre sess&otilde;es &mdash; j&aacute; rodei no <code>rpa_robots_manager</code></li>
+          </ul>
+          <p class="card__why"><b>Por que importa:</b> onboarding em RPA legado deixa de ser arqueologia.</p>
+          <a class="repo" href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener"><svg class="repo__mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>Graphify-Labs/graphify</span></a>
+        </article>
+
+        <!-- caveman -->
+        <article class="card">
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h16M4 12h11M4 17h6"/><path d="M19.5 14.5 16 18l-1.8-1.8"/>
+              </svg>
+            </span>
+            <span class="card__tag card__tag--on">uso di&aacute;rio</span>
+          </div>
+
+          <h3 class="card__name">/caveman</h3>
+          <p class="card__kind">Skill + hooks &middot; economia de token</p>
+          <p class="card__pitch">
+            Corta ~75% do token de sa&iacute;da falando feito caverna &mdash; <b>sem perder nada t&eacute;cnico</b>. Nome de fun&ccedil;&atilde;o, erro e c&oacute;digo ficam intactos. S&oacute; a gordura morre.
+          </p>
+          <ul class="card__list">
+            <li>N&iacute;veis: <code>lite</code> &middot; <code>full</code> &middot; <code>ultra</code></li>
+            <li>Fam&iacute;lia: <code>-commit</code>, <code>-review</code>, <code>-compress</code>, <code>-stats</code></li>
+            <li><code>cavecrew</code>: subagentes que devolvem resultado comprimido (&minus;60% de contexto)</li>
+            <li>Hooks pr&oacute;prios ativam e medem o ganho real da sess&atilde;o</li>
+          </ul>
+          <p class="card__why"><b>Por que importa:</b> sess&atilde;o longa de RPA n&atilde;o estoura contexto no meio do debug.</p>
+          <a class="repo" href="https://github.com/juliusbrussee/caveman" target="_blank" rel="noopener"><svg class="repo__mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>juliusbrussee/caveman</span></a>
+        </article>
+
+        <!-- claude-memory -->
+        <article class="card">
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 5.5A2 2 0 0 1 6 3.5h12a2 2 0 0 1 2 2V19a1.5 1.5 0 0 1-1.5 1.5H6A2 2 0 0 1 4 18.5z"/>
+                <path d="M8 3.5v17M11 8h6M11 11.5h4"/>
+              </svg>
+            </span>
+            <span class="card__tag card__tag--on">uso di&aacute;rio</span>
+          </div>
+
+          <h3 class="card__name">claude-memory</h3>
+          <p class="card__kind">Reposit&oacute;rio pr&oacute;prio &middot; mem&oacute;ria versionada</p>
+          <p class="card__pitch">
+            Meu <code>~/.claude</code> inteiro em git. Skills, mem&oacute;rias, hooks e settings
+            viajam entre desktop, notebook e VPS. <b>O contexto deixa de morrer junto
+            com a m&aacute;quina.</b>
+          </p>
+          <pre class="card__tree" aria-label="Estrutura do reposit&oacute;rio claude-memory"><b>claude-memory/</b>
+├── <b>skills/</b>       <i>17 skills customizadas</i>
+├── <b>memories/</b>
+│   ├── globals/  <i>MEMORY.md + feedback_*</i>
+│   └── projects/ <i>uma pasta por projeto</i>
+├── <b>settings/</b>     <i>settings.json + plugins</i>
+└── <b>scripts/</b>      <i>snapshot ⇄ restore (Win/Linux)</i></pre>
+          <p class="card__why">
+            <b>Por que importa:</b> o que o Claude aprende sobre um rob&ocirc; vira ativo do
+            time &mdash; vers&iacute;onado, revis&aacute;vel e compartilh&aacute;vel como c&oacute;digo.
+          </p>
+          <a class="repo" href="https://github.com/guilhermepatrick/claude-memory" target="_blank" rel="noopener"><svg class="repo__mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>guilhermepatrick/claude-memory</span></a>
+        </article>
+
+      </div>
+
+      <!-- ---------- faixa de apoio ---------- -->
+      <div class="toolstrip">
+        <p class="toolstrip__label">o que roda em volta</p>
+        <div class="toolstrip__items toolstrip__items--4">
+
+          <article class="tool">
+            <span class="tool__icon tool__icon--brand" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 2.6a9.4 9.4 0 0 1 8.15 4.72H12a4.68 4.68 0 0 0-4.44 3.2L4.5 5.22A9.38 9.38 0 0 1 12 2.6z"/><path fill="#34A853" d="M3.45 6.57 7.6 13.7a4.68 4.68 0 0 0 4.9 2.9l-3.1 4.68A9.4 9.4 0 0 1 3.45 6.57z"/><path fill="#FBBC05" d="M20.7 8.5a9.4 9.4 0 0 1-7.9 12.86l4.07-7.04A4.66 4.66 0 0 0 16.4 8.5z"/><circle cx="12" cy="12" r="4.5" fill="#fff"/><circle cx="12" cy="12" r="3.4" fill="#4285F4"/></svg></span>
+            <div class="tool__body">
+              <h4 class="tool__name">Claude in Chrome</h4>
+              <p class="tool__desc">Opera o Chrome que j&aacute; est&aacute; logado: navega, clica, l&ecirc; console e rede, tira print.</p>
+              <p class="tool__note">Valida Syonet, NBS e GDMC na tela.</p>
+            </div>
+          </article>
+
+          <article class="tool tool--wide">
+            <span class="tool__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M6 10.5l2.5 2L6 15M11.5 15H17"/></svg></span>
+            <div class="tool__body">
+              <h4 class="tool__name">Status line</h4>
+              <div class="statusline">
+                <div class="statusline__row">
+                  <span class="sl-repo">workshop</span><span class="sl-sep"> | </span><span class="sl-model">Opus 5</span><span class="sl-sep"> | </span><span class="sl-ctx">ctx:12%</span><span class="sl-sep"> | </span><span class="sl-usage">usage:3% resets 12:00pm</span>
+                </div>
+              </div>
+              <p class="tool__note">O <code>ctx:%</code> &eacute; o que dispara a rota&ccedil;&atilde;o de contexto.</p>
+            </div>
+          </article>
+
+          <article class="tool">
+            <span class="tool__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9.5 4v16M15.5 12v8M9.5 12h12"/></svg></span>
+            <div class="tool__body">
+              <h4 class="tool__name">Orca desktop</h4>
+              <p class="tool__desc">V&aacute;rios agentes em pain&eacute;is e abas, cada um no seu worktree.</p>
+              <a class="repo repo--sm" href="https://github.com/stablyai/orca" target="_blank" rel="noopener"><svg class="repo__mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>stablyai/orca</span></a>
+            </div>
+          </article>
+
+          <article class="tool">
+            <span class="tool__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 12h2M7.5 8v8M11 5.5v13M14.5 9.5v5M18 7.5v9M21.5 11v2"/></svg></span>
+            <div class="tool__body">
+              <h4 class="tool__name">FFmpeg</h4>
+              <p class="tool__desc">Quando a &aacute;rea manda <b>v&iacute;deo</b> da tela em vez de print, quebra a grava&ccedil;&atilde;o em quadros &mdash; e a&iacute; d&aacute; para mapear o fluxo.</p>
+              <a class="repo repo--sm" href="https://ffmpeg.org/" target="_blank" rel="noopener"><svg class="repo__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.5 2.6 3.8 5.9 3.8 9.2s-1.3 6.6-3.8 9.2c-2.5-2.6-3.8-5.9-3.8-9.2S9.5 5.4 12 2.8z"/></svg><span>ffmpeg.org</span></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ SLIDE 4 — CONTROLE DE CONTEXTO ============ -->
+    <section class="slide slide--cycle" data-slide="4">
+      <header class="slide__head">
+        <div class="slide__head-left">
+          <p class="slide__eyebrow">02 &mdash; O jeito de trabalhar</p>
+          <h2 class="slide__title">Controle de contexto</h2>
+          <p class="slide__lead">
+            Contexto &eacute; o recurso que acaba primeiro &mdash; e a qualidade cai <b>antes</b> de ele acabar.
+            A marca de corte depende do que voc&ecirc; est&aacute; fazendo.
+          </p>
+        </div>
+        <img src="imgs/logo-bamaq-white.svg" alt="Bamaq" class="slide__logo">
+      </header>
+
+      <!-- ---------- a régua de contexto ---------- -->
+      <div class="ctx">
+        <div class="ctx__meter">
+          <p class="ctx__label">quando resetar &mdash; pelo tipo de tarefa</p>
+          <div class="ctx__bar" aria-hidden="true">
+            <span class="ctx__zone ctx__zone--ok">trabalho normal</span>
+            <span class="ctx__zone ctx__zone--warn">s&oacute; estudo</span>
+            <span class="ctx__zone ctx__zone--risk">zona de risco &middot; auto-compact &agrave;s cegas</span>
+          </div>
+
+          <div class="ctx__marks">
+            <div class="ctx__mark ctx__mark--50">
+              <h3 class="ctx__mark-title"><span class="ctx__pct">50%</span> C&oacute;digo e tarefa pesada</h3>
+              <p class="ctx__mark-desc">Cada arquivo, diff e log entra inteiro no contexto &mdash; e um detalhe errado vira bug. Corta cedo.</p>
+            </div>
+            <div class="ctx__mark ctx__mark--70">
+              <h3 class="ctx__mark-title"><span class="ctx__pct">70%</span> Chat de estudo e an&aacute;lise</h3>
+              <p class="ctx__mark-desc">Conversa mais leve e tolerante a resumo. D&aacute; para ir mais longe.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---------- por que cortar antes ---------- -->
+        <div class="ctx__reasons">
+        <p class="ctx__label">por que n&atilde;o ir at&eacute; 100%?</p>
+        <div class="ctx__why">
+          <article class="why">
+            <h4 class="why__title">Lost in the middle</h4>
+            <p class="why__desc">O modelo lembra bem do come&ccedil;o e do fim; o meio vira ponto cego. A regra da skill e a decis&atilde;o de duas horas atr&aacute;s caem l&aacute;.</p>
+            <p class="why__sign"><b>Como voc&ecirc; percebe:</b> ignora uma regra do <code>CLAUDE.md</code> que seguia h&aacute; uma hora.</p>
+          </article>
+          <article class="why">
+            <h4 class="why__title">Alucina&ccedil;&atilde;o</h4>
+            <p class="why__desc">Com tr&ecirc;s vers&otilde;es do mesmo arquivo no contexto, mistura estado velho com novo &mdash; e completa o que n&atilde;o leu.</p>
+            <p class="why__sign"><b>Como voc&ecirc; percebe:</b> cita uma fun&ccedil;&atilde;o ou linha que n&atilde;o existe mais.</p>
+          </article>
+          <article class="why">
+            <h4 class="why__title">Qualidade do output</h4>
+            <p class="why__desc">A resposta fica gen&eacute;rica, esquece conven&ccedil;&atilde;o, repete pergunta j&aacute; respondida. Sess&atilde;o limpa responde melhor.</p>
+            <p class="why__sign"><b>Como voc&ecirc; percebe:</b> pergunta de novo o que voc&ecirc; j&aacute; respondeu.</p>
+          </article>
+        </div>
+        </div>
+      </div>
+
+      <p class="ctx__next">
+        <b>Bateu a marca?</b> <code>graphify update</code> &rarr; escreve o <code>next-session.md</code> &rarr; <code>/clear</code> &rarr; l&ecirc; de novo.
+        <span>S&atilde;o os passos 03 e 04 do ciclo &mdash; pr&oacute;ximo slide.</span>
+      </p>
+    </section>
+
+
+    <!-- ============ SLIDE 5 — O CICLO DA SESSÃO ============ -->
+    <section class="slide slide--loop" data-slide="5">
+      <header class="slide__head">
+        <div class="slide__head-left">
+          <p class="slide__eyebrow">02 &mdash; O jeito de trabalhar</p>
+          <h2 class="slide__title">A sess&atilde;o n&atilde;o come&ccedil;a do zero</h2>
+          <p class="slide__lead">
+            Toda sess&atilde;o abre lendo a anterior &mdash; e fecha escrevendo a pr&oacute;xima.
+            O contexto zera, <b>o trabalho n&atilde;o</b>.
+          </p>
+        </div>
+        <img src="imgs/logo-bamaq-white.svg" alt="Bamaq" class="slide__logo">
+      </header>
+
+      <div class="lp">
+        <div class="lp__steps">
+
+          <article class="lp__step">
+            <span class="lp__num">01</span>
+            <h3 class="lp__title">Abre</h3>
+            <p class="lp__desc">L&ecirc; o <code>next-session.md</code> e recupera o estado &mdash; feito, falta, decis&otilde;es &mdash; <b>sem reler o reposit&oacute;rio</b>.</p>
+            <ul class="lp__runs">
+              <li><code>/rpa-bamaq</code> &rarr; Morning Call</li>
+              <li><code>docs/&lt;rpa&gt;/next-session.md</code></li>
+            </ul>
+          </article>
+
+          <span class="lp__arrow" aria-hidden="true"><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h34M30 3l6 5-6 5"/></svg></span>
+
+          <article class="lp__step">
+            <span class="lp__num">02</span>
+            <h3 class="lp__title">Trabalha</h3>
+            <p class="lp__desc">O grafo para achar, as skills para executar, a mem&oacute;ria para n&atilde;o repetir pergunta. A status line vigia o <code>ctx:%</code>.</p>
+            <ul class="lp__runs">
+              <li><code>graphify query</code> &middot; skills</li>
+              <li>subagentes em contexto separado</li>
+            </ul>
+          </article>
+
+          <span class="lp__arrow" aria-hidden="true"><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h34M30 3l6 5-6 5"/></svg></span>
+
+          <article class="lp__step lp__step--trigger">
+            <span class="lp__num">03</span>
+            <h3 class="lp__title">Bateu a marca &rarr; fecha</h3>
+            <p class="lp__desc"><b>50%</b> em c&oacute;digo, <b>70%</b> em estudo. Para o que est&aacute; fazendo e grava o estado antes de perder qualidade.</p>
+            <ul class="lp__runs">
+              <li><code>graphify update</code></li>
+              <li>escreve o <code>next-session.md</code></li>
+            </ul>
+          </article>
+
+          <span class="lp__arrow" aria-hidden="true"><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h34M30 3l6 5-6 5"/></svg></span>
+
+          <article class="lp__step lp__step--you">
+            <span class="lp__num">04</span>
+            <h3 class="lp__title">Limpa</h3>
+            <p class="lp__desc">Zera o contexto. O Claude n&atilde;o consegue limpar sozinho &mdash; <b>quem roda &eacute; voc&ecirc;</b>.</p>
+            <ul class="lp__runs">
+              <li><code>/clear</code></li>
+            </ul>
+          </article>
+
+        </div>
+
+        <div class="lp__loop" aria-hidden="true">
+          <svg viewBox="0 0 1000 46" fill="none" preserveAspectRatio="none">
+            <path d="M988 2v20a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12V2"
+                  stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 6" stroke-linecap="round"/>
+            <path d="M7 10l5-7 5 7" stroke="currentColor" stroke-width="1.4"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="lp__loop-label">a pr&oacute;xima sess&atilde;o come&ccedil;a aqui</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ SLIDE 6 — ESTRUTURA DO NEXT-SESSION ============ -->
+    <section class="slide slide--handoff" data-slide="6">
+      <header class="slide__head">
+        <div class="slide__head-left">
+          <p class="slide__eyebrow">02 &mdash; O jeito de trabalhar</p>
+          <h2 class="slide__title">Por dentro do <code class="ns__title-code">next-session.md</code></h2>
+          <p class="slide__lead">
+            &Eacute; o arquivo que sobrevive ao <code>/clear</code>. Tem que ser auto-suficiente:
+            quem abre amanh&atilde; &mdash; voc&ecirc;, um colega ou o pr&oacute;prio Claude &mdash;
+            <b>retoma sem reler o reposit&oacute;rio</b>.
+          </p>
+        </div>
+        <img src="imgs/logo-bamaq-white.svg" alt="Bamaq" class="slide__logo">
+      </header>
+
+      <div class="ns">
+
+        <!-- ---------- o arquivo ---------- -->
+        <figure class="ns__file" aria-label="Exemplo de next-session.md">
+          <figcaption class="ns__bar">
+            <span class="ns__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="ns__path">docs/rpa_filas_syonet/next-session.md</span>
+          </figcaption>
+          <div class="ns__body">
+            <p class="ns__ln ns__ln--h1"># rpa_filas_syonet &mdash; Next Session</p>
+            <p class="ns__ln ns__ln--meta">&gt; Atualizado em 05/10. Rob&ocirc;: <b>FN22 @ deadshot</b> (produ&ccedil;&atilde;o)</p>
+
+            <p class="ns__ln ns__ln--h2 ns__ln--key"><span class="ns__tag">1</span>## 1. O que foi desenvolvido na &uacute;ltima sprint?</p>
+            <p class="ns__ln ns__ln--dim">| Entrega | Onde | Prova |</p>
+            <p class="ns__ln ns__ln--dim">| Chamado 291666 | PR #6 &rarr; main | &#9898; falta provar |</p>
+
+            <p class="ns__ln ns__ln--h2 ns__ln--key"><span class="ns__tag">2</span>## 2. Temos impedimento registrado?</p>
+            <p class="ns__ln ns__ln--dim"><b>N&atilde;o.</b> Nada externo bloqueando.</p>
+
+            <p class="ns__ln ns__ln--h2"><span class="ns__tag">3</span>## Pr&oacute;ximos passos nossos</p>
+            <p class="ns__ln ns__ln--dim">1. Merge do PR #6 antes de sexta 18h</p>
+            <p class="ns__ln ns__ln--dim">2. Sexta ~18:55 &mdash; ler o app.log da FN22</p>
+
+            <p class="ns__ln ns__ln--h2"><span class="ns__tag">4</span>## Decis&otilde;es que n&atilde;o podem ser esquecidas</p>
+            <p class="ns__ln ns__ln--dim">- Syonet n&atilde;o tem HML: PR vai direto pra main</p>
+
+            <p class="ns__ln ns__ln--h2"><span class="ns__tag">5</span>## Estado operacional &middot; ## Refer&ecirc;ncia</p>
+            <p class="ns__ln ns__ln--dim">- &Uacute;ltimas execu&ccedil;&otilde;es: Sucesso 7 | Falha 0</p>
+          </div>
+        </figure>
+
+        <!-- ---------- o que vai em cada bloco ---------- -->
+        <div class="ns__notes">
+          <p class="ns__group">Primeiro, nesta ordem &mdash; as duas perguntas que o pr&oacute;ximo dev faz</p>
+
+          <article class="ns__note ns__note--key">
+            <span class="ns__tag">1</span>
+            <div>
+              <h3 class="ns__note-title">O que foi entregue</h3>
+              <p class="ns__note-desc">Merges + tabela <code>entrega | onde | prova</code>. Entrega sem prova real
+                fica marcada <b>&ldquo;falta provar&rdquo;</b>.</p>
+            </div>
+          </article>
+
+          <article class="ns__note ns__note--key">
+            <span class="ns__tag">2</span>
+            <div>
+              <h3 class="ns__note-title">Tem impedimento?</h3>
+              <p class="ns__note-desc"><b>Sim ou N&atilde;o</b>, expl&iacute;cito. Se sim, tabela
+                <code>ID | impedimento | dono | desde | o que destrava</code>
+                &mdash; &#128308; bloqueia, &#9898; s&oacute; falta confirmar.</p>
+            </div>
+          </article>
+
+          <p class="ns__group">Depois</p>
+
+          <article class="ns__note">
+            <span class="ns__tag">3</span>
+            <div>
+              <h3 class="ns__note-title">Pr&oacute;ximos passos nossos</h3>
+              <p class="ns__note-desc">O que depende da gente fica aqui &mdash; <b>n&atilde;o</b> mistura com impedimento externo.</p>
+            </div>
+          </article>
+
+          <article class="ns__note">
+            <span class="ns__tag">4</span>
+            <div>
+              <h3 class="ns__note-title">Decis&otilde;es</h3>
+              <p class="ns__note-desc">O porqu&ecirc; de cada escolha, para ningu&eacute;m &ldquo;consertar&rdquo; o que foi de prop&oacute;sito.</p>
+            </div>
+          </article>
+
+          <article class="ns__note">
+            <span class="ns__tag">5</span>
+            <div>
+              <h3 class="ns__note-title">Estado e refer&ecirc;ncia</h3>
+              <p class="ns__note-desc">Como o rob&ocirc; est&aacute; rodando, onde fica o log, como testar local.</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============ SLIDE 7 — OS 10 AGENTES ============ -->
+    <section class="slide slide--agents" data-slide="7">
+      <header class="slide__head">
+        <div class="slide__head-left">
+          <p class="slide__eyebrow">03 &mdash; /rpa-bamaq</p>
+          <h2 class="slide__title">Quem &eacute; quem na esteira</h2>
+          <p class="slide__lead">
+            Cada resposta come&ccedil;a com a tag do agente que est&aacute; falando.
+            Um passo de cada vez &mdash; e s&oacute; passa o bast&atilde;o depois que eu aprovo.
+            <span class="slide__hint">clique em qualquer agente</span>
+          </p>
+        </div>
+        <img src="imgs/logo-bamaq-white.svg" alt="Bamaq" class="slide__logo">
+      </header>
+
+      <div class="agents">
+
+        <article class="agent" tabindex="0" role="button">
+          <span class="agent__num">01</span>
+          <h3 class="agent__name">Intake</h3>
+          <p class="agent__role">recebimento da demanda</p>
+          <p class="agent__desc">Transforma o PDF da PO numa spec can&ocirc;nica. &Eacute; o &uacute;nico agente que fala a l&iacute;ngua do neg&oacute;cio.</p>
+        
+          <div class="agent__detail" hidden>
+  <p class="dt__intro">
+    A PO n&atilde;o manda spec &mdash; manda PDF de or&ccedil;amento, planilha e conversa de corredor.
+    O Intake fecha essa porta com um <b>formul&aacute;rio &uacute;nico</b>, que vira a spec can&ocirc;nica
+    que o resto da esteira consome.
+  </p>
+  <div class="dt__grid">
+    <div class="dt__side">
+      <p class="dt__label">como funciona</p>
+      <ul class="dt__list">
+        <li>Arquivo &uacute;nico, sem depend&ecirc;ncia externa &mdash; roda offline por duplo clique</li>
+        <li>Os dados ficam no navegador de quem preenche (<code>localStorage</code>); nada &eacute; enviado</li>
+        <li>No final ela exporta <code>.json</code> + <code>.md</code> &mdash; e o <code>briefing.json</code> entra na esteira</li>
+        <li>Gerado por <code>build-form.ps1</code>; o fonte n&atilde;o se envia (quebra o acento)</li>
+      </ul>
+      <a class="dt__btn" href="assets/briefing-rpa.html" target="_blank" rel="noopener">abrir o formul&aacute;rio &nearr;</a>
+    </div>
+    <div class="dt__frame">
+      <div class="dt__frame-bar"><span></span><span></span><span></span><em>briefing-rpa.html</em></div>
+      <iframe data-src="assets/briefing-rpa.html" title="Formul&aacute;rio de briefing de RPA" loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+        </article>
+
+        <article class="agent" tabindex="0" role="button">
+          <span class="agent__num">02</span>
+          <h3 class="agent__name">Discovery</h3>
+          <p class="agent__role">confronto com a realidade</p>
+          <p class="agent__desc">Isso &eacute; constru&iacute;vel como est&aacute; escrito? Confronta a spec com o legado e com o retorno real das APIs.</p>
+        
+          <div class="agent__detail" hidden>
+  <p class="dt__intro">
+    Antes de escrever uma linha, o Discovery pergunta ao <b>grafo</b> o que j&aacute; existe.
+    O parque tem 21 repos e uma biblioteca comum &mdash; quase nunca o problema &eacute; novo.
+  </p>
+  <div class="dt__flow">
+    <div class="dt__step">
+      <span class="dt__step-num">1</span>
+      <h5>A lacuna aparece</h5>
+      <p>&ldquo;Preciso baixar t&iacute;tulo no NBS. J&aacute; existe algo que fa&ccedil;a login e navegue nessa tela?&rdquo;</p>
+    </div>
+    <span class="dt__flow-arrow" aria-hidden="true">&rarr;</span>
+    <div class="dt__step">
+      <span class="dt__step-num">2</span>
+      <h5>Consulta o grafo</h5>
+      <p class="dt__code">graphify query "login NBS"<br>graphify explain "WindowsAutomation"<br>graphify path "FN17" "RPAHub"</p>
+    </div>
+    <span class="dt__flow-arrow" aria-hidden="true">&rarr;</span>
+    <div class="dt__step">
+      <span class="dt__step-num">3</span>
+      <h5>O grafo responde</h5>
+      <p>Quem chama o qu&ecirc;, em quais repos, e o que mais depende dali &mdash; com trilha
+      <em>EXTRACTED</em> / <em>INFERRED</em>.</p>
+    </div>
+    <span class="dt__flow-arrow" aria-hidden="true">&rarr;</span>
+    <div class="dt__step dt__step--win">
+      <span class="dt__step-num">4</span>
+      <h5>Reaproveita</h5>
+      <p>O que existe se reusa. S&oacute; o que &eacute; realmente novo vira c&oacute;digo &mdash; e a lacuna
+      vira linha no <code>discovery.md</code>.</p>
+    </div>
+  </div>
+  <div class="dt__grid dt__grid--wide">
+    <div class="dt__side">
+      <p class="dt__label">o grafo do orquestrador, hoje</p>
+      <ul class="dt__stats">
+        <li><b>529</b><span>n&oacute;s</span></li>
+        <li><b>846</b><span>arestas</span></li>
+        <li><b>98</b><span>comunidades</span></li>
+        <li><b>97%</b><span>extra&iacute;do, n&atilde;o inferido</span></li>
+      </ul>
+      <p class="dt__fine">
+        <b>Regra dura:</b> mexer no RPAHub sem rodar <code>explain</code> antes &eacute; proibido &mdash;
+        o <code>.ps1</code> de disparo faz <code>git pull</code>, ent&atilde;o quebra de assinatura chega
+        em produ&ccedil;&atilde;o sozinha, no pr&oacute;ximo hor&aacute;rio agendado.
+      </p>
+      <a class="dt__btn" href="assets/grafo-robots-manager.html" target="_blank" rel="noopener">abrir o grafo real &nearr;</a>
+    </div>
+  </div>
+</div>
+        </article>
+
+        <article class="agent agent--always" tabindex="0" role="button">
+          <span class="agent__num">03</span>
+          <h3 class="agent__name">Arquiteto</h3>
+          <p class="agent__role">decis&otilde;es t&eacute;cnicas &middot; sempre ativo</p>
+          <p class="agent__desc">Define <b>como</b> o rob&ocirc; ser&aacute; constru&iacute;do: modalidade, idempot&ecirc;ncia, unidade de trabalho.</p>
+        
+          <div class="agent__detail" hidden>
+  <p class="dt__intro">
+    O Arquiteto n&atilde;o escreve c&oacute;digo &mdash; ele fecha as tr&ecirc;s perguntas que, se ficarem
+    em aberto, s&oacute; aparecem no dia em que o rob&ocirc; quebra em produ&ccedil;&atilde;o.
+  </p>
+  <div class="dt__cards">
+    <div class="dt__card">
+      <h5>Modalidade</h5>
+      <p><code>Graphical</code> ou <code>Headless</code>? A resposta define em qual VM o rob&ocirc; cabe &mdash;
+      cada m&aacute;quina tem uma &uacute;nica faixa gr&aacute;fica.</p>
+    </div>
+    <div class="dt__card">
+      <h5>Idempot&ecirc;ncia</h5>
+      <p>O que acontece se rodar duas vezes no mesmo dado? Em fiscal e financeiro, lan&ccedil;ar
+      duas vezes &eacute; pior do que n&atilde;o lan&ccedil;ar.</p>
+    </div>
+    <div class="dt__card">
+      <h5>Unidade de trabalho</h5>
+      <p>Qual &eacute; o &ldquo;um item&rdquo; que o rob&ocirc; processa e consegue retomar? &Eacute; o que separa
+      um erro de um retrabalho inteiro.</p>
+    </div>
+  </div>
+  <p class="dt__fine"><b>Sempre participa.</b> &Eacute; o &uacute;nico agente que entra em todos os fluxos,
+  inclusive manuten&ccedil;&atilde;o &mdash; decis&atilde;o t&eacute;cnica tomada no improviso vira d&iacute;vida.</p>
+</div>
+        </article>
+
+        <article class="agent" tabindex="0" role="button">
+          <span class="agent__num">04</span>
+          <h3 class="agent__name">Planner</h3>
+          <p class="agent__role">fases, horas e roadmap</p>
+          <p class="agent__desc">Quebra em fases com hora, prazo e crit&eacute;rio de pronto. Alimenta o Nexo.</p>
+        
+          <div class="agent__detail" hidden>
+  <p class="dt__intro">
+    Traduz o escopo em fases com hora, prazo e crit&eacute;rio de pronto &mdash; o formato que a
+    gest&atilde;o consegue ler e o Nexo consegue consumir.
+  </p>
+  <div class="dt__cards">
+    <div class="dt__card"><h5>Fases</h5><p>Cada fase entrega algo demonstr&aacute;vel, n&atilde;o um peda&ccedil;o de c&oacute;digo.</p></div>
+    <div class="dt__card"><h5>Horas</h5><p>Estimativa por fase, com o risco explicitado &mdash; sistema desconhecido custa mais que tela mapeada.</p></div>
+    <div class="dt__card"><h5>Crit&eacute;rio de pronto</h5><p>O que precisa ser verdade para a fase fechar. Sem isso, nada fecha.</p></div>
+  </div>
+  <p class="dt__fine">Sa&iacute;da em <code>docs/&lt;rpa&gt;/plano.md</code> &mdash; e o roadmap alimenta o Nexo
+  pela camada isolada em <code>tools/nexo/</code>.</p>
+</div>
+        </article>
+
+        <article class="agent" tabindex="0" role="button">
+          <span class="agent__num">05</span>
+          <h3 class="agent__name">Mapper</h3>
+          <p class="agent__role">mapeamento de sistema</p>
+          <p class="agent__desc">Extrai a &aacute;rvore de elementos da tela e entrega seletores est&aacute;veis. Aposenta o <code>getControls.py</code> comentado.</p>
+        
+          <div class="agent__detail" hidden>
+  <p class="dt__intro">
+    Mapear tela de sistema interno era <code>getControls.py</code> com linha comentada e
+    descomentada na m&atilde;o. O Mapper troca isso por um <b>dump da &aacute;rvore UIA</b> e um teste
+    de estabilidade.
+  </p>
+  <div class="dt__flow">
+    <div class="dt__step">
+      <span class="dt__step-num">1</span>
+      <h5>Dump</h5>
+      <p><code>tools/mapper.py</code> extrai a &aacute;rvore de elementos da janela alvo.</p>
+    </div>
+    <span class="dt__flow-arrow" aria-hidden="true">&rarr;</span>
+    <div class="dt__step">
+      <span class="dt__step-num">2</span>
+      <h5>Captura</h5>
+      <p><code>tools/capture.ps1</code> tira a tela, para correlacionar elemento com o que se v&ecirc;.</p>
+    </div>
+    <span class="dt__flow-arrow" aria-hidden="true">&rarr;</span>
+    <div class="dt__step">
+      <span class="dt__step-num">3</span>
+      <h5>Teste de estabilidade</h5>
+      <p>Roda de novo e compara: <code>auto_id</code> que muda entre execu&ccedil;&otilde;es &eacute; &acirc;ncora falsa.</p>
+    </div>
+    <span class="dt__flow-arrow" aria-hidden="true">&rarr;</span>
+    <div class="dt__step dt__step--win">
+      <span class="dt__step-num">4</span>
+      <h5>Skill do sistema</h5>
+      <p>Vira <code>references/sistemas/&lt;sistema&gt;.md</code> &mdash; o pr&oacute;ximo rob&ocirc; naquele sistema j&aacute; nasce sabendo.</p>
+    </div>
+  </div>
+  <p class="dt__fine">J&aacute; existem dois mapeados: <code>nbs.md</code> (Delphi/VCL via UIA) e
+  <code>syonet.md</code> (web). O terceiro come&ccedil;a do <code>_template.md</code>.</p>
+</div>
+        </article>
+
+        <article class="agent" tabindex="0" role="button">
+          <span class="agent__num">06</span>
+          <h3 class="agent__name">Dev</h3>
+          <p class="agent__role">constru&ccedil;&atilde;o do rob&ocirc;</p>
+          <p class="agent__desc">Escreve o c&oacute;digo no padr&atilde;o da casa, sobre o RPAHub. Resolve o que o Arquiteto decidiu.</p>
+        
+          <div class="agent__detail" hidden>
+  <p class="dt__intro">
+    O Dev n&atilde;o inventa padr&atilde;o: escreve no formato da casa, sobre o <b>RPAHub</b> &mdash;
+    a biblioteca comum que os 21 rob&ocirc;s importam.
+  </p>
+  <div class="dt__cards">
+    <div class="dt__card"><h5>Web</h5><p>Selenium via <code>WebAutomation</code> &mdash; Syonet, GDMC, portais.</p></div>
+    <div class="dt__card"><h5>Desktop</h5><p>pywinauto (UIA) via <code>WindowsAutomation</code> + OCR Tesseract &mdash; NBS, NewCon.</p></div>
+    <div class="dt__card"><h5>Ciclo de vida</h5><p>Log, status e retomada no contrato que o orquestrador espera.</p></div>
+  </div>
+  <p class="dt__fine">Python 3.7+ em VM Windows no GCP. O que o Arquiteto decidiu, o Dev
+  implementa &mdash; divergiu, volta pro Arquiteto, n&atilde;o resolve no c&oacute;digo.</p>
+</div>
+        </article>
+
+        <article class="agent" tabindex="0" role="button">
+          <span class="agent__num">07</span>
+          <h3 class="agent__name">Test</h3>
+          <p class="agent__role">homologa&ccedil;&atilde;o</p>
+          <p class="agent__desc"><b>Instrui, nunca executa.</b> Rob&ocirc; mexe em produ&ccedil;&atilde;o &mdash; apertar o bot&atilde;o &eacute; decis&atilde;o minha.</p>
+        
+          <div class="agent__detail" hidden>
+  <p class="dt__intro">
+    <b>O Test instrui, nunca executa.</b> Rob&ocirc; mexe em fiscal, financeiro e CRM de produ&ccedil;&atilde;o &mdash;
+    apertar o bot&atilde;o &eacute; sempre decis&atilde;o de gente.
+  </p>
+  <div class="dt__flow">
+    <div class="dt__step"><span class="dt__step-num">1</span><h5>Branch</h5><p>Trabalho isolado, nunca direto na linha principal.</p></div>
+    <span class="dt__flow-arrow" aria-hidden="true">&rarr;</span>
+    <div class="dt__step"><span class="dt__step-num">2</span><h5>Anarky</h5><p>A VM de homologa&ccedil;&atilde;o &mdash; o rob&ocirc; roda longe da produ&ccedil;&atilde;o.</p></div>
+    <span class="dt__flow-arrow" aria-hidden="true">&rarr;</span>
+    <div class="dt__step"><span class="dt__step-num">3</span><h5>PR homolog</h5><p>Revis&atilde;o antes de qualquer disparo real.</p></div>
+    <span class="dt__flow-arrow" aria-hidden="true">&rarr;</span>
+    <div class="dt__step"><span class="dt__step-num">4</span><h5>Disparo em homolog</h5><p>Pelo orquestrador de homologa&ccedil;&atilde;o, no mesmo caminho da produ&ccedil;&atilde;o.</p></div>
+    <span class="dt__flow-arrow" aria-hidden="true">&rarr;</span>
+    <div class="dt__step dt__step--win"><span class="dt__step-num">5</span><h5>PR produ&ccedil;&atilde;o</h5><p>S&oacute; depois que a homologa&ccedil;&atilde;o provou.</p></div>
+  </div>
+  <p class="dt__fine">O plano de teste vira <code>docs/&lt;rpa&gt;/testes.md</code> &mdash; cen&aacute;rio feliz,
+  caso de erro e o que observar em cada um.</p>
+</div>
+        </article>
+
+        <article class="agent" tabindex="0" role="button">
+          <span class="agent__num">08</span>
+          <h3 class="agent__name">Deploy</h3>
+          <p class="agent__role">implanta&ccedil;&atilde;o</p>
+          <p class="agent__desc">Coloca o rob&ocirc; na VM e no orquestrador, com checklist e template de <code>.ps1</code>.</p>
+        
+          <div class="agent__detail" hidden>
+  <p class="dt__intro">
+    Subir rob&ocirc; &eacute; checklist, n&atilde;o mem&oacute;ria. O Deploy conhece o layout real das quatro VMs
+    e o que o orquestrador espera encontrar.
+  </p>
+  <div class="dt__cards">
+    <div class="dt__card"><h5>Na VM</h5><p>Reposit&oacute;rio no drive certo, venv, depend&ecirc;ncias, <code>C:\scripts\{Robot}.ps1</code> pelo template.</p></div>
+    <div class="dt__card"><h5>No orquestrador</h5><p>Cadastro do rob&ocirc;, VM associada, modalidade e agendamento no Celery Beat.</p></div>
+    <div class="dt__card"><h5>Depois</h5><p>Primeira execu&ccedil;&atilde;o acompanhada, <code>app.log</code> conferido, <code>deploy.md</code> preenchido.</p></div>
+  </div>
+  <p class="dt__fine"><b>Aten&ccedil;&atilde;o na faixa gr&aacute;fica:</b> rob&ocirc; <code>Graphical</code> novo precisa de
+  hor&aacute;rio livre na VM &mdash; se colidir, a execu&ccedil;&atilde;o cai em fila sem avisar ningu&eacute;m.</p>
+</div>
+        </article>
+
+        <article class="agent" tabindex="0" role="button">
+          <span class="agent__num">09</span>
+          <h3 class="agent__name">Suporte</h3>
+          <p class="agent__role">sustenta&ccedil;&atilde;o</p>
+          <p class="agent__desc">Triagem de falha em produ&ccedil;&atilde;o. L&ecirc; o ambiente inteiro, mas s&oacute; instrui a&ccedil;&atilde;o de escrita.</p>
+        
+          <div class="agent__detail" hidden>
+  <p class="dt__intro">
+    Execu&ccedil;&atilde;o travada &agrave;s 9h30 n&atilde;o espera sprint. O Suporte faz triagem lendo o ambiente
+    inteiro &mdash; mas <b>s&oacute; instrui a&ccedil;&atilde;o de escrita</b>.
+  </p>
+  <div class="dt__flow">
+    <div class="dt__step"><span class="dt__step-num">1</span><h5>L&ecirc; o sintoma</h5><p>Status no orquestrador, <code>app.log</code> da VM, hor&aacute;rio e vizinhan&ccedil;a na agenda.</p></div>
+    <span class="dt__flow-arrow" aria-hidden="true">&rarr;</span>
+    <div class="dt__step"><span class="dt__step-num">2</span><h5>Classifica</h5><p>Ambiente, dado, sistema alvo mudou, ou bug de c&oacute;digo?</p></div>
+    <span class="dt__flow-arrow" aria-hidden="true">&rarr;</span>
+    <div class="dt__step"><span class="dt__step-num">3</span><h5>Instru&ccedil;&atilde;o</h5><p>Diz exatamente o que fazer &mdash; quem executa &eacute; o time.</p></div>
+    <span class="dt__flow-arrow" aria-hidden="true">&rarr;</span>
+    <div class="dt__step dt__step--win"><span class="dt__step-num">4</span><h5>Registra</h5><p>Causa raiz em <code>docs/_infra/incidentes.md</code>, para a pr&oacute;xima vez custar menos.</p></div>
+  </div>
+  <p class="dt__fine">Se for bug de c&oacute;digo, escala pro Dev e o fluxo vira
+  Suporte &rarr; Dev &rarr; Test &rarr; Deploy &rarr; Document.</p>
+</div>
+        </article>
+
+        <article class="agent" tabindex="0" role="button">
+          <span class="agent__num">10</span>
+          <h3 class="agent__name">Document</h3>
+          <p class="agent__role">mem&oacute;ria</p>
+          <p class="agent__desc">Fecha o ciclo: reindexa o grafo, atualiza o invent&aacute;rio e escreve o <code>next-session.md</code>.</p>
+        
+          <div class="agent__detail" hidden>
+  <p class="dt__intro">
+    Fecha o ciclo &mdash; e &eacute; o agente que faz a pr&oacute;xima sess&atilde;o come&ccedil;ar no lugar certo,
+    em vez de recome&ccedil;ar.
+  </p>
+  <div class="dt__grid">
+    <div class="dt__side">
+      <p class="dt__label">o que ele faz ao fechar</p>
+      <ul class="dt__list">
+        <li>Escreve o <code>next-session.md</code> auto-suficiente: o que foi feito, o que falta, o que n&atilde;o pode ser esquecido</li>
+        <li>Roda <code>graphify update .</code> &mdash; grafo desatualizado d&aacute; confian&ccedil;a falsa, pior que n&atilde;o ter grafo</li>
+        <li>Atualiza <code>docs/_infra/inventario.md</code> se algo mudou no parque</li>
+        <li>Registra toda diverg&ecirc;ncia doc-&times;-realidade em <code>divergencias.md</code></li>
+      </ul>
+      <a class="dt__btn" href="assets/pipeline-esteira.html" target="_blank" rel="noopener">abrir o dashboard da esteira &nearr;</a>
+    </div>
+    <div class="dt__frame">
+      <div class="dt__frame-bar"><span></span><span></span><span></span><em>pipeline.html</em></div>
+      <iframe data-src="assets/pipeline-esteira.html" title="Dashboard da esteira de RPA" loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ============ SLIDE 8 — PAINEL DE MONITORAMENTO ============ -->
+    <section class="slide slide--painel" data-slide="8">
+      <header class="slide__head">
+        <div class="slide__head-left">
+          <p class="slide__eyebrow">03 &mdash; /rpa-bamaq &middot; Sustenta&ccedil;&atilde;o</p>
+          <h2 class="slide__title">O parque inteiro numa tela s&oacute;</h2>
+          <p class="slide__lead">
+            A esteira entrega o rob&ocirc;. Depois dela, o painel acompanha: <b>log de cada rob&ocirc;
+            direto da VM, cruzado com o orquestrador e com os chamados do Sydle</b> &mdash; sem abrir RDP.
+          </p>
+        </div>
+        <img src="imgs/logo-bamaq-white.svg" alt="Bamaq" class="slide__logo">
+      </header>
+
+      <div class="pn">
+        <a class="pn__shot pn__shot--main" href="imgs/painel-robos.png" target="_blank" rel="noopener">
+          <span class="pn__bar"><span></span><span></span><span></span><em>127.0.0.1:8765 &middot; Rob&ocirc;s</em></span>
+          <img src="imgs/painel-robos.png" alt="Painel RPA, aba Rob&ocirc;s: um card por rob&ocirc; agrupado por status">
+        </a>
+
+        <div class="pn__side">
+          <a class="pn__shot" href="imgs/painel-chamados.png" target="_blank" rel="noopener">
+            <span class="pn__bar"><span></span><span></span><span></span><em>Chamados &middot; Sydle</em></span>
+            <img src="imgs/painel-chamados.png" alt="Painel RPA, aba Chamados: chamados de RPA abertos no Sydle">
+          </a>
+
+          <ul class="pn__list">
+            <li><b>Status real.</b> <code>app.log</code> lido na VM e cruzado com o orquestrador: travado, executando, erro hoje, OK, parado.</li>
+            <li><b>Erro agrupado.</b> Mesma falha vira uma linha, com contagem e o bot&atilde;o <em>copiar resumo p/ Claude</em>.</li>
+            <li><b>Chamado com contexto.</b> <em>Analisar com Claude</em> monta o dossi&ecirc; e abre a sess&atilde;o no repo do rob&ocirc;.</li>
+            <li><b>S&oacute; leitura.</b> Sobe sozinho no Morning Call da skill. Nada escreve no orquestrador nem no Sydle.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ SLIDE 9 — PAINEL: DENTRO DE UM ROBÔ ============ -->
+    <section class="slide slide--painel" data-slide="9">
+      <header class="slide__head">
+        <div class="slide__head-left">
+          <p class="slide__eyebrow">03 &mdash; /rpa-bamaq &middot; Sustenta&ccedil;&atilde;o</p>
+          <h2 class="slide__title">Clicou no rob&ocirc;, viu a m&aacute;quina</h2>
+          <p class="slide__lead">
+            Um clique no card abre o rob&ocirc;: <b>o log rodando ao vivo, os erros j&aacute; agrupados
+            e as telas que ele capturou</b> &mdash; tudo lido da VM, sem entrar nela.
+          </p>
+        </div>
+        <img src="imgs/logo-bamaq-white.svg" alt="Bamaq" class="slide__logo">
+      </header>
+
+      <div class="pn pn--det" data-pd>
+        <div class="pn__shot pn__shot--main">
+          <span class="pn__bar"><span></span><span></span><span></span><em>FN19 &middot; rpa_leads_syonet &middot; morpheus</em></span>
+          <img src="imgs/painel-det-vivo.png"  data-pd-img="vivo"  alt="Aba Ao vivo: log do rob&ocirc; em tempo real">
+          <img src="imgs/painel-det-erros.png" data-pd-img="erros" alt="Aba Erros: erros agrupados por assinatura" hidden>
+          <img src="imgs/painel-det-shots.png" data-pd-img="shots" alt="Aba Screenshots: telas capturadas pelo rob&ocirc;" hidden>
+        </div>
+
+        <div class="pd__tabs" role="tablist">
+          <button class="pd__tab is-on" role="tab" data-pd-tab="vivo">
+            <span class="pd__name">Ao vivo</span>
+            <span class="pd__desc"><code>tail -f</code> do <code>app.log</code> direto da VM, atualizando a cada segundo. Filtro por n&iacute;vel, traceback e texto.</span>
+          </button>
+          <button class="pd__tab" role="tab" data-pd-tab="erros">
+            <span class="pd__name">Erros</span>
+            <span class="pd__desc">91 ocorr&ecirc;ncias viram 25 tipos: n&uacute;mero, id e texto entre aspas s&atilde;o normalizados. <b>Copiar resumo p/ Claude</b> j&aacute; sai em Markdown.</span>
+          </button>
+          <button class="pd__tab" role="tab" data-pd-tab="shots">
+            <span class="pd__name">Screenshots</span>
+            <span class="pd__desc">As evid&ecirc;ncias que o rob&ocirc; salvou nos &uacute;ltimos 5 dias, com hora e loja &mdash; d&aacute; para ver a tela em que ele parou.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ SLIDE 10 — SKILL-CREATOR ============ -->
+    <section class="slide slide--creator" data-slide="10">
+      <header class="slide__head">
+        <div class="slide__head-left">
+          <p class="slide__eyebrow">04 &mdash; /skill-creator</p>
+          <h2 class="slide__title">Agora &eacute; a sua skill</h2>
+          <p class="slide__lead">
+            Tudo o que vimos hoje come&ccedil;ou como uma conversa que se repetia. O <code>/skill-creator</code>
+            &eacute; a skill que <b>escreve, testa e afina skills</b> &mdash; voc&ecirc; s&oacute; precisa saber o processo.
+          </p>
+        </div>
+        <img src="imgs/logo-bamaq-white.svg" alt="Bamaq" class="slide__logo">
+      </header>
+
+      <div class="sc">
+
+        <!-- ---------- como chamar + anatomia ---------- -->
+        <div class="sc__left">
+          <p class="sc__label">como chamar</p>
+          <div class="sc__prompts">
+            <p class="sc__prompt"><span>&gt;</span> /skill-creator quero uma skill que confere o <code>.env</code> de um rob&ocirc; antes do deploy</p>
+            <p class="sc__prompt"><span>&gt;</span> transforma o que a gente fez hoje numa skill</p>
+          </div>
+          <p class="sc__note">No segundo jeito, ele tira da pr&oacute;pria conversa as ferramentas, a ordem dos passos e as corre&ccedil;&otilde;es que voc&ecirc; fez.</p>
+
+          <p class="sc__label">o que sai no fim</p>
+          <pre class="sc__tree"><b>minha-skill/</b>
+├── <b>SKILL.md</b>      <i>name + description + instruções</i>
+├── scripts/      <i>código que roda sem ocupar contexto</i>
+├── references/   <i>lido só quando precisa</i>
+└── assets/       <i>templates, ícones, formulários</i></pre>
+          <p class="sc__note">Mesma l&oacute;gica do slide de token: a <b>description</b> fica sempre no contexto, o <code>SKILL.md</code> entra quando dispara, o resto s&oacute; sob demanda.</p>
+        </div>
+
+        <!-- ---------- o loop ---------- -->
+        <div class="sc__right">
+          <p class="sc__label">o processo &mdash; ele conduz, voc&ecirc; aprova</p>
+          <ol class="sc__steps">
+            <li class="sc__step">
+              <span class="sc__num">1</span>
+              <div><h3>Entrevista</h3><p>O que a skill faz, quando deve disparar, qual o formato da sa&iacute;da e se vale ter teste.</p></div>
+            </li>
+            <li class="sc__step">
+              <span class="sc__num">2</span>
+              <div><h3>Rascunho</h3><p>Escreve o <code>SKILL.md</code> e separa o que vira script e o que vira refer&ecirc;ncia.</p></div>
+            </li>
+            <li class="sc__step">
+              <span class="sc__num">3</span>
+              <div><h3>Testa de verdade</h3><p>Roda 2 ou 3 pedidos reais <b>com e sem</b> a skill, lado a lado.</p></div>
+            </li>
+            <li class="sc__step">
+              <span class="sc__num">4</span>
+              <div><h3>Voc&ecirc; revisa e ele reescreve</h3><p>Os resultados abrem num visualizador. Seu coment&aacute;rio vira a pr&oacute;xima itera&ccedil;&atilde;o.</p></div>
+            </li>
+            <li class="sc__step sc__step--hl">
+              <span class="sc__num">5</span>
+              <div><h3>Afina a description</h3><p>20 pedidos que devem e que n&atilde;o devem disparar a skill. &Eacute; a description que decide se ela entra.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- ---------- dicas ---------- -->
+      <div class="sc__tips">
+        <p class="sc__label">o que aprendi escrevendo a /rpa-bamaq</p>
+        <ul class="sc__tips-list">
+          <li><b>Description insistente.</b> O Claude tende a n&atilde;o acionar skill. Liste os termos e situa&ccedil;&otilde;es que devem disparar.</li>
+          <li><b>Explique o porqu&ecirc;.</b> Regra com motivo funciona melhor que NUNCA e SEMPRE em mai&uacute;sculas.</li>
+          <li><b>Repetiu, vira script.</b> Se todo teste escreve o mesmo helper, ele vai para <code>scripts/</code>.</li>
+          <li><b>Versione.</b> Skill &eacute; c&oacute;digo: no git, ela viaja entre m&aacute;quinas e chega no time.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 11 — REFERÊNCIAS ============ -->
+    <section class="slide slide--refs" data-slide="11">
+      <header class="slide__head">
+        <div class="slide__head-left">
+          <p class="slide__eyebrow">Para levar</p>
+          <h2 class="slide__title">Refer&ecirc;ncias</h2>
+          <p class="slide__lead">Tudo o que apareceu hoje, na ordem do deck. Clique para abrir.</p>
+        </div>
+        <img src="imgs/logo-bamaq-white.svg" alt="Bamaq" class="slide__logo">
+      </header>
+
+      <div class="refs">
+        <div class="refs__col">
+          <p class="refs__head"><span>00</span> Tokens</p>
+          <ul class="refs__list">
+            <li><a href="https://docs.claude.com/en/docs/build-with-claude/prompt-caching" target="_blank" rel="noopener"><b>Prompt caching</b><span>docs.claude.com</span></a></li>
+            <li><a href="https://docs.claude.com/en/docs/about-claude/pricing" target="_blank" rel="noopener"><b>Pre&ccedil;os da API</b><span>docs.claude.com</span></a></li>
+            <li><a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener"><b>Gerenciar custos no Claude Code</b><span>code.claude.com</span></a></li>
+          </ul>
+        </div>
+        <div class="refs__col">
+          <p class="refs__head"><span>01</span> O setup</p>
+          <ul class="refs__list">
+            <li><a href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener"><b>graphify</b><span>github.com</span></a></li>
+            <li><a href="https://github.com/juliusbrussee/caveman" target="_blank" rel="noopener"><b>caveman</b><span>github.com</span></a></li>
+            <li><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener"><b>Orca desktop</b><span>github.com</span></a></li>
+            <li><a href="https://ffmpeg.org/" target="_blank" rel="noopener"><b>FFmpeg</b><span>ffmpeg.org</span></a></li>
+            <li><a href="https://code.claude.com/docs/en/statusline" target="_blank" rel="noopener"><b>Status line</b><span>code.claude.com</span></a></li>
+            <li><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener"><b>Mem&oacute;ria e CLAUDE.md</b><span>code.claude.com</span></a></li>
+          </ul>
+        </div>
+        <div class="refs__col">
+          <p class="refs__head"><span>02</span> Contexto</p>
+          <ul class="refs__list">
+            <li><a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener"><b>Lost in the Middle &mdash; Liu et al., 2023</b><span>arxiv.org</span></a></li>
+            <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener"><b>Effective context engineering for AI agents</b><span>anthropic.com</span></a></li>
+            <li><a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener"><b>Hooks</b><span>code.claude.com</span></a></li>
+          </ul>
+        </div>
+        <div class="refs__col">
+          <p class="refs__head"><span>03</span> /rpa-bamaq</p>
+          <ul class="refs__list">
+            <li><a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener"><b>Subagentes</b><span>code.claude.com</span></a></li>
+          </ul>
+        </div>
+        <div class="refs__col">
+          <p class="refs__head"><span>04</span> /skill-creator</p>
+          <ul class="refs__list">
+            <li><a href="https://github.com/anthropics/skills/tree/main/skills/skill-creator" target="_blank" rel="noopener"><b>skill-creator (c&oacute;digo)</b><span>github.com</span></a></li>
+            <li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener"><b>Skills no Claude Code</b><span>code.claude.com</span></a></li>
+            <li><a href="https://docs.claude.com/en/docs/agents-and-tools/agent-skills/best-practices" target="_blank" rel="noopener"><b>Boas pr&aacute;ticas de skill</b><span>docs.claude.com</span></a></li>
+            <li><a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener"><b>Equipping agents with Agent Skills</b><span>anthropic.com</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ SLIDE 12 — OBRIGADO ============ -->
+    <section class="slide slide--cover slide--thanks" data-slide="12">
+      <div class="cover__bg" aria-hidden="true">
+        <span class="blob blob--a"></span>
+        <span class="blob blob--b"></span>
+        <div class="grid-lines"></div>
+      </div>
+
+      <div class="thanks">
+        <img src="imgs/logo-bamaq-white.svg" alt="Grupo Bamaq" class="thanks__logo">
+        <h2 class="thanks__title">Obrigado!</h2>
+        <div class="cover__rule thanks__rule"></div>
+        <p class="thanks__desc">Perguntas, ideias de skill, um rob&ocirc; que precisa de ajuda &mdash; bora conversar.</p>
+        <p class="thanks__by">Guilherme Patrick &middot; Automa&ccedil;&atilde;o &amp; RPA &middot; Grupo Bamaq</p>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- modal de detalhe do agente -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <header class="modal__head">
+        <div>
+          <span class="modal__num" id="modalNum"></span>
+          <h3 class="modal__name" id="modalName"></h3>
+          <p class="modal__role" id="modalRole"></p>
+        </div>
+        <button class="modal__close" id="modalClose" aria-label="Fechar" data-close>&times;</button>
+      </header>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- navega&ccedil;&atilde;o -->
+  <nav class="deck-nav" aria-label="Navega&ccedil;&atilde;o dos slides">
+    <button class="deck-nav__btn" id="prev" aria-label="Slide anterior">&#8249;</button>
+    <span class="deck-nav__counter"><b id="current">1</b> / <span id="total">1</span></span>
+    <button class="deck-nav__btn" id="next" aria-label="Pr&oacute;ximo slide">&#8250;</button>
+  </nav>
+
+  <div class="deck-progress"><span id="progressBar"></span></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

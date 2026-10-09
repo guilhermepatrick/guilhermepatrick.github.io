@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}</style>
+</head>
+<body>
+<title>Briefing de RPA — Grupo Bamaq</title>
+
+<style>
+  :root {
+    --ground:  #F4F6F8;
+    --surface: #FFFFFF;
+    --sunk:    #EDF0F4;
+    --ink:     #161B22;
+    --ink-mid: #4C5765;
+    --ink-soft:#7B8695;
+    --line:    #D9DFE7;
+    --line-str:#B9C2CE;
+    --accent:  #0E5D6E;
+    --accent-w:#E2F0F3;
+    --on-accent:#FFFFFF;
+    --crit:    #A82D19;
+    --crit-w:  #FBEAE6;
+    --warn:    #9A6206;
+    --warn-w:  #FBF1DF;
+    --ok:      #2A6B47;
+    --ok-w:    #E6F2EB;
+
+    --f-body: "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --f-disp: "Segoe UI Variable Display", "Segoe UI Semibold", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+    --f-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, "SF Mono", monospace;
+
+    --r: 3px;
+    --sp: 1rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:  #0F1319;
+      --surface: #161B22;
+      --sunk:    #1C222B;
+      --ink:     #E4E9F0;
+      --ink-mid: #A2AEBD;
+      --ink-soft:#78838F;
+      --line:    #29313B;
+      --line-str:#3B4552;
+      --accent:  #4FA9BC;
+      --accent-w:#12303A;
+      --on-accent:#0B1116;
+      --crit:    #E8705A;
+      --crit-w:  #351A15;
+      --warn:    #D9A03F;
+      --warn-w:  #33270F;
+      --ok:      #6CB98D;
+      --ok-w:    #16301F;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:#0F1319; --surface:#161B22; --sunk:#1C222B;
+    --ink:#E4E9F0; --ink-mid:#A2AEBD; --ink-soft:#78838F;
+    --line:#29313B; --line-str:#3B4552;
+    --accent:#4FA9BC; --accent-w:#12303A; --on-accent:#0B1116;
+    --crit:#E8705A; --crit-w:#351A15;
+    --warn:#D9A03F; --warn-w:#33270F;
+    --ok:#6CB98D; --ok-w:#16301F;
+  }
+  :root[data-theme="light"] {
+    --ground:#F4F6F8; --surface:#FFFFFF; --sunk:#EDF0F4;
+    --ink:#161B22; --ink-mid:#4C5765; --ink-soft:#7B8695;
+    --line:#D9DFE7; --line-str:#B9C2CE;
+    --accent:#0E5D6E; --accent-w:#E2F0F3; --on-accent:#FFFFFF;
+    --crit:#A82D19; --crit-w:#FBEAE6;
+    --warn:#9A6206; --warn-w:#FBF1DF;
+    --ok:#2A6B47; --ok-w:#E6F2EB;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- shell ---------- */
+  .shell {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    gap: 0;
+    max-width: 1240px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .rail {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: 1.75rem 1.25rem 2rem;
+    border-right: 1px solid var(--line);
+  }
+
+  .main { padding: 1.75rem 2rem 7rem; min-width: 0; }
+
+  /* ---------- masthead ---------- */
+  .mast { margin-bottom: 1.5rem; }
+  .mast .kicker {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 .4rem;
+  }
+  .mast h1 {
+    font-family: var(--f-disp);
+    font-size: 1.35rem;
+    font-weight: 650;
+    letter-spacing: -.012em;
+    margin: 0 0 .5rem;
+    text-wrap: balance;
+    line-height: 1.2;
+  }
+  .mast p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-mid);
+    max-width: 60ch;
+  }
+
+  /* ---------- completeness meter ---------- */
+  .meter { margin-bottom: 1.5rem; }
+  .meter-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: .4rem;
+  }
+  .meter-top b {
+    font-family: var(--f-mono); font-size: 1.5rem; font-weight: 600;
+    font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+  }
+  .meter-top span {
+    font-family: var(--f-mono); font-size: 10px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  .track { height: 4px; background: var(--sunk); border-radius: 99px; overflow: hidden; }
+  .fill {
+    height: 100%; width: 0%; background: var(--accent);
+    transition: width .28s ease;
+  }
+  @media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+
+  /* ---------- nav ---------- */
+  nav { margin-bottom: 1.75rem; }
+  nav ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+  nav a {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr auto;
+    align-items: center;
+    gap: .4rem;
+    padding: .34rem .45rem;
+    border-radius: var(--r);
+    color: var(--ink-mid);
+    text-decoration: none;
+    font-size: 12.5px;
+  }
+  nav a:hover { background: var(--sunk); color: var(--ink); }
+  nav a .n {
+    font-family: var(--f-mono); font-size: 10.5px; color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  nav a .dot {
+    width: 6px; height: 6px; border-radius: 99px;
+    background: var(--line-str);
+  }
+  nav a.done .dot { background: var(--ok); }
+  nav a.gap  .dot { background: var(--crit); }
+
+  /* ---------- gap panel ---------- */
+  .gaps h2 {
+    font-family: var(--f-mono);
+    font-size: 10px; letter-spacing: .13em; text-transform: uppercase;
+    color: var(--ink-soft); margin: 0 0 .6rem; font-weight: 600;
+  }
+  .gap-item {
+    display: grid; grid-template-columns: auto 1fr; gap: .5rem;
+    padding: .5rem .6rem; margin-bottom: 3px;
+    border-radius: var(--r); font-size: 12px; line-height: 1.4;
+  }
+  .gap-item .sev {
+    font-family: var(--f-mono); font-size: 9.5px; font-weight: 700;
+    letter-spacing: .06em; padding-top: 1px;
+  }
+  .gap-item.c { background: var(--crit-w); color: var(--crit); }
+  .gap-item.w { background: var(--warn-w); color: var(--warn); }
+  .gap-clean {
+    background: var(--ok-w); color: var(--ok); padding: .6rem;
+    border-radius: var(--r); font-size: 12px;
+  }
+
+  /* ---------- sections ---------- */
+  section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    margin-bottom: .9rem;
+    overflow: hidden;
+  }
+  .sec-head {
+    display: grid; grid-template-columns: 1.9rem 1fr auto;
+    align-items: center; gap: .6rem;
+    width: 100%; text-align: left;
+    padding: .85rem 1rem;
+    background: none; border: 0; cursor: pointer;
+    color: inherit; font: inherit;
+  }
+  .sec-head:hover { background: var(--sunk); }
+  .sec-head .n {
+    font-family: var(--f-mono); font-size: 11px; color: var(--accent);
+    font-variant-numeric: tabular-nums; font-weight: 600;
+  }
+  .sec-head h2 {
+    font-family: var(--f-disp); font-size: .98rem; font-weight: 620;
+    margin: 0; letter-spacing: -.008em;
+  }
+  .sec-head .chev { color: var(--ink-soft); font-size: 11px; transition: transform .2s; }
+  section[open] .chev { transform: rotate(90deg); }
+  @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+
+  .sec-body { padding: 0 1rem 1.1rem; border-top: 1px solid var(--line); }
+  .sec-note {
+    font-size: 12.5px; color: var(--ink-mid);
+    padding: .75rem 0 .25rem; max-width: 68ch;
+  }
+  .sec-note strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- fields ---------- */
+  .row { display: grid; gap: .75rem; margin-top: .85rem; }
+  .row.c2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .row.c3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .row.c4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+
+  label { display: block; }
+  .lab {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ink-soft); margin-bottom: .3rem; font-weight: 600;
+  }
+  .lab .req { color: var(--crit); }
+
+  input[type=text], input[type=number], input[type=date], input[type=time], select, textarea {
+    width: 100%;
+    padding: .44rem .55rem;
+    background: var(--ground);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .mono, input.mono, select.mono { font-family: var(--f-mono); font-size: 12.5px; }
+  textarea { resize: vertical; min-height: 3.6rem; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible,
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  input::placeholder, textarea::placeholder { color: var(--ink-soft); opacity: .75; }
+
+  select.unset { color: var(--crit); border-color: var(--crit); background: var(--crit-w); }
+
+  .hint { font-size: 11.5px; color: var(--ink-soft); margin-top: .28rem; }
+
+  /* ---------- repeatable tables ---------- */
+  .tbl-wrap { overflow-x: auto; margin-top: .85rem; }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  th {
+    font-family: var(--f-mono);
+    font-size: 9.5px; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--ink-soft); font-weight: 600; text-align: left;
+    padding: .35rem .4rem; border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th .req { color: var(--crit); }
+  td { padding: .2rem .2rem; vertical-align: top; }
+  td input, td select, td textarea { font-size: 12.5px; padding: .34rem .45rem; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: .35rem;
+    padding: .38rem .7rem;
+    background: var(--surface); color: var(--ink-mid);
+    border: 1px solid var(--line-str); border-radius: var(--r);
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: .04em;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--sunk); color: var(--ink); border-color: var(--accent); }
+  .btn-add { margin-top: .55rem; }
+  .btn-x {
+    padding: .3rem .45rem; line-height: 1;
+    background: none; border: 1px solid transparent; color: var(--ink-soft);
+    border-radius: var(--r); cursor: pointer; font-family: var(--f-mono); font-size: 13px;
+  }
+  .btn-x:hover { background: var(--crit-w); color: var(--crit); }
+
+  .card {
+    border: 1px solid var(--line); border-radius: var(--r);
+    padding: .8rem; margin-top: .7rem; background: var(--ground);
+  }
+  .card-top {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: .5rem; margin-bottom: .2rem;
+  }
+  .card-top .tag {
+    font-family: var(--f-mono); font-size: 10px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent); font-weight: 600;
+  }
+
+  /* ---------- action bar ---------- */
+  .bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: .7rem 1.25rem;
+    display: flex; gap: .55rem; align-items: center; flex-wrap: wrap;
+    z-index: 20;
+  }
+  .bar .status {
+    font-family: var(--f-mono); font-size: 11px; color: var(--ink-soft);
+    margin-right: auto;
+  }
+  .btn-pri {
+    background: var(--accent); color: var(--on-accent); border-color: var(--accent);
+    font-weight: 600;
+  }
+  .btn-pri:hover { background: var(--accent); color: var(--on-accent); opacity: .86; }
+
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; }
+    .rail { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); }
+    .main { padding: 1.25rem 1rem 8rem; }
+    .row.c2, .row.c3, .row.c4 { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="shell">
+
+  <aside class="rail">
+    <div class="meter">
+      <div class="meter-top">
+        <b id="pct">0%</b>
+        <span>preenchido</span>
+      </div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+
+    <nav>
+      <ol id="nav"></ol>
+    </nav>
+
+    <div class="gaps">
+      <h2>Pendências</h2>
+      <div id="gaplist"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="mast">
+      <p class="kicker">Grupo Bamaq · Automação e RPA</p>
+      <h1>Briefing de automação</h1>
+      <p>Este formulário substitui o documento de detalhamento. Ele existe para uma coisa: garantir que
+         cada dado que o robô vai preencher tenha uma <strong>origem declarada</strong> antes do
+         desenvolvimento começar. Campo sem origem vira retrabalho caro depois. As pendências aparecem
+         ao lado, em tempo real.</p>
+    </div>
+
+    <form id="f"></form>
+  </main>
+</div>
+
+<div class="bar">
+  <span class="status" id="status">rascunho salvo automaticamente neste navegador</span>
+  <button class="btn" type="button" id="btnMd">Exportar Markdown</button>
+  <button class="btn" type="button" id="btnJson">Exportar JSON</button>
+  <button class="btn btn-pri" type="button" id="btnBoth">Baixar os dois</button>
+  <button class="btn" type="button" id="btnClear">Limpar</button>
+</div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   Estrutura do formulário
+   ============================================================ */
+
+// Declarado aqui de proposito: load() e chamado durante a montagem, bem antes da
+// secao de persistencia. Com o const la embaixo, load() batia na temporal dead zone,
+// o catch engolia o ReferenceError e devolvia {} -- e o save() seguinte gravava
+// vazio por cima do rascunho.
+const KEY = "briefing-rpa-bamaq";
+
+const ORIGENS = [
+  ["", "— escolher —"],
+  ["fonte", "Vem do sistema de origem"],
+  ["documento", "Vem de um documento (NF, XML, PDF, planilha)"],
+  ["fixo", "Valor fixo, sempre o mesmo"],
+  ["calculado", "Calculado a partir de outros campos"],
+  ["desconhecido", "Ainda não sei"]
+];
+
+const CONTA_COMO = [
+  ["", "— escolher —"],
+  ["sucesso", "Sucesso (o robô agiu certo ao pular)"],
+  ["falha", "Falha (precisa de atenção)"],
+  ["abortar", "Aborta a execução inteira"]
+];
+
+const SECOES = [
+  {
+    id: "identificacao", titulo: "Identificação",
+    nota: "Quem pediu, para quê, e em quais sistemas o robô vai mexer.",
+    campos: [
+      { k: "nome", l: "Nome da automação", req: true, w: 2, ph: "Lançamento de notas fiscais no NBS" },
+      { k: "area", l: "Área solicitante", req: true, ph: "Fiscal / Contábil" },
+      { k: "po", l: "Product Owner", req: true, ph: "Nome de quem responde pelas regras" },
+      { k: "responsaveis", l: "Responsáveis na área", ph: "Quem valida o resultado" },
+      { k: "objetivo", l: "Objetivo em uma frase", req: true, w: 2, t: "textarea",
+        ph: "O robô loga no NBS e cadastra os documentos fiscais vindos do Sydle." },
+      { k: "sistemas", l: "Sistemas envolvidos", req: true, w: 2, ph: "NBS, SydleOne" }
+    ]
+  },
+  {
+    id: "viabilidade", titulo: "Viabilidade",
+    nota: "Os números que justificam o investimento. Se ainda não tem, deixe em branco — não invente.",
+    campos: [
+      { k: "execucoes_mes", l: "Execuções por mês", t: "number", ph: "2193" },
+      { k: "tempo_medio", l: "Tempo médio por execução", ph: "00:04" },
+      { k: "custo_hora", l: "Custo/hora do executor (R$)", ph: "31,87" },
+      { k: "retorno_mes", l: "Retorno mensal (R$)", ph: "4.659,39" }
+    ]
+  },
+  {
+    id: "gatilho", titulo: "Quando o robô roda",
+    nota: "Janela proibida é tão importante quanto o horário: se existe fechamento contábil ou backup em que o robô não pode rodar, registre aqui.",
+    campos: [
+      { k: "gatilho_tipo", l: "Tipo de gatilho", req: true, t: "select",
+        opts: [["",'— escolher —'],["agendado","Agendado (horário fixo)"],["sob_demanda","Sob demanda (alguém dispara)"],["evento","Por evento (chegou algo, o robô roda)"]] },
+      { k: "horarios", l: "Horários", req: true, w: 2, ph: "08:30, 09:30, 12:00, 15:00, 17:00" },
+      { k: "dias", l: "Dias de execução", ph: "Segunda a sexta" },
+      { k: "janela_proibida", l: "Janela em que NÃO pode rodar", w: 2,
+        ph: "Não rodar durante o fechamento contábil (último dia útil, após 18h)" }
+    ]
+  },
+  {
+    id: "fonte", titulo: "De onde vêm os dados",
+    nota: "O robô precisa de valores fechados. “Os estabelecimentos da BU” não serve — precisa da lista completa.",
+    campos: [
+      { k: "fonte_sistema", l: "Sistema de origem", req: true, ph: "SydleOne" },
+      { k: "fonte_metodo", l: "Como consultar", req: true, t: "select",
+        opts: [["","— escolher —"],["api","API / consulta programável"],["banco","Banco de dados"],["tela","Pela tela do sistema"],["planilha","Planilha"],["email","E-mail"],["outro","Outro"]] },
+      { k: "fonte_periodo", l: "Período consultado", ph: "D - 6 meses" }
+    ],
+    listas: [
+      { k: "filtros", titulo: "Filtros da consulta", add: "Adicionar filtro",
+        nota: "Cada filtro precisa dos valores exatos. Se a lista for longa, cole tudo separado por vírgula.",
+        cols: [
+          { k: "campo", l: "Campo", req: true, ph: "Estabelecimento", w: "22%" },
+          { k: "valores", l: "Valores exatos", req: true, ph: "BAMAQ AUTOMOVEIS RAJA, GWM PAMPULHA, ..." },
+          { k: "obs", l: "Observação", ph: "opcional", w: "20%" }
+        ] },
+      { k: "retorno", titulo: "Campos que a consulta devolve", add: "Adicionar campo",
+        cols: [
+          { k: "campo", l: "Campo", req: true, ph: "cpfCnpj", mono: true, w: "26%" },
+          { k: "tipo", l: "Tipo", t: "select", w: "16%",
+            opts: [["",""],["texto","Texto"],["numero","Número"],["data","Data"],["decimal","Decimal"],["booleano","Sim/Não"]] },
+          { k: "desc", l: "O que é", ph: "CPF ou CNPJ do fornecedor" }
+        ] }
+    ]
+  },
+  {
+    id: "destino", titulo: "O que o robô preenche",
+    nota: "A seção mais importante. Para <strong>cada campo</strong> que o robô digita no sistema, diga de onde vem o valor. Se a resposta for “copiar da nota fiscal”, a origem é <strong>documento</strong> — e aí vem a pergunta seguinte: de onde o robô tira essa nota?",
+    campos: [
+      { k: "destino_sistema", l: "Sistema de destino", req: true, ph: "NBS" },
+      { k: "destino_caminho", l: "Caminho até a tela", req: true, w: 2,
+        ph: "NBS > ADM Backoffice > NBS Fiscal > Entradas" }
+    ],
+    listas: [
+      { k: "campos_destino", titulo: "Campos preenchidos", add: "Adicionar campo",
+        cols: [
+          { k: "campo", l: "Campo na tela", req: true, ph: "Chave de acesso", w: "18%" },
+          { k: "tela", l: "Tela / aba", ph: "Aba Capa", w: "13%" },
+          { k: "origem", l: "Origem", req: true, t: "select", opts: ORIGENS, origem: true, w: "17%" },
+          { k: "detalhe", l: "Qual exatamente", req: true, ph: "XML da NF-e, campo chNFe", w: "22%" },
+          { k: "obrig", l: "Obrigatório", t: "select", w: "12%",
+            opts: [["",""],["sim","Sim"],["nao","Não"],["cond","Depende"]] },
+          { k: "vazio", l: "Se vier vazio", t: "select", w: "18%",
+            opts: [["",""],["branco","Deixar em branco"],["default","Usar valor padrão"],["pular","Pular o item"],["abortar","Abortar execução"]] }
+        ] }
+    ]
+  },
+  {
+    id: "depara", titulo: "Tabelas De-Para",
+    nota: "Toda tradução de valor. <strong>Grafia importa</strong>: se o mesmo valor aparece escrito de formas diferentes nos documentos (PRODUTO/ SERVIÇOS e PRODUTO/SERVIÇO), liste as variações — senão o robô não reconhece.",
+    listas: [
+      { k: "depara", titulo: "Linhas de De-Para", add: "Adicionar linha",
+        cols: [
+          { k: "tabela", l: "Tabela", req: true, ph: "Tipo de processo → Tipo de nota", w: "24%" },
+          { k: "de", l: "Valor de origem", req: true, ph: "PRODUTO/SERVIÇO", mono: true, w: "22%" },
+          { k: "para", l: "Valor de destino", req: true, ph: "PRODUTO", mono: true, w: "20%" },
+          { k: "aliases", l: "Outras grafias do mesmo valor", ph: "PRODUTO/ SERVIÇOS; PRODUTO / SERVICO", mono: true }
+        ] }
+    ]
+  },
+  {
+    id: "fluxo", titulo: "Decisões do robô",
+    nota: "Onde o caminho se divide. Toda condição precisa do “senão” — o que acontece quando a condição não bate.",
+    listas: [
+      { k: "decisoes", titulo: "Condições", add: "Adicionar decisão",
+        cols: [
+          { k: "se", l: "Se", req: true, ph: "o tipo de nota for FRETE", w: "30%" },
+          { k: "entao", l: "Então", req: true, ph: "usar o fluxo de nota de frete", w: "35%" },
+          { k: "senao", l: "Senão", req: true, ph: "seguir o fluxo de nota de produto" }
+        ] }
+    ]
+  },
+  {
+    id: "excecoes", titulo: "Quando dá errado",
+    nota: "Para cada situação, o que o robô faz e <strong>como isso conta no relatório</strong>. Erro de negócio (fornecedor não cadastrado) normalmente conta como sucesso — o robô agiu certo ao pular. Se contar como falha, a área recebe alarme todo dia.",
+    listas: [
+      { k: "excecoes", titulo: "Situações", add: "Adicionar situação",
+        cols: [
+          { k: "situacao", l: "Situação", req: true, ph: "Nota já lançada no NBS", w: "28%" },
+          { k: "acao", l: "O robô faz o quê", req: true, ph: "Pula o item e segue", w: "28%" },
+          { k: "conta", l: "Conta como", req: true, t: "select", opts: CONTA_COMO, origem: true, w: "22%" },
+          { k: "notifica", l: "Avisa no relatório", t: "select", w: "16%",
+            opts: [["",""],["sim","Sim"],["nao","Não"]] }
+        ] }
+    ]
+  },
+  {
+    id: "aceite", titulo: "Como saber que deu certo",
+    nota: "Precisa ser verificável por outra pessoa, com números. “Funcionar bem” não é critério de aceite.",
+    campos: [
+      { k: "criterio", l: "Critério de aceite", req: true, w: 2, t: "textarea",
+        ph: "Os 20 processos da amostra aparecem lançados no NBS com fornecedor, valor e vencimento idênticos ao Sydle." },
+      { k: "amostra", l: "Quem escolhe a amostra de homologação", ph: "A área fiscal" },
+      { k: "reversao", l: "Como desfazer um lançamento errado", req: true, w: 2, t: "textarea",
+        ph: "Cancelar a nota pelo menu Entradas > Cancelar. Só o supervisor tem permissão." },
+      { k: "fora_escopo", l: "O que NÃO será automatizado", req: true, w: 2, t: "textarea",
+        ph: "Notas de importação e notas com rateio manual entre mais de 3 centros de custo." }
+    ]
+  }
+];
+
+/* ============================================================
+   Render
+   ============================================================ */
+
+const form = document.getElementById("f");
+const state = load();
+
+function el(tag, attrs = {}, kids = []) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v;
+    else if (k === "html") n.innerHTML = v;
+    else if (k === "text") n.textContent = v;
+    else if (v !== null && v !== undefined) n.setAttribute(k, v);
+  }
+  for (const c of [].concat(kids)) if (c) n.appendChild(c);
+  return n;
+}
+
+function control(def, val, onIn) {
+  let c;
+  if (def.t === "textarea") {
+    c = el("textarea", { rows: 2, placeholder: def.ph || "" });
+    c.value = val || "";
+  } else if (def.t === "select") {
+    c = el("select");
+    for (const [v, t] of def.opts) c.appendChild(el("option", { value: v, text: t }));
+    c.value = val || "";
+    if (def.origem) {
+      c.dataset.origem = "1";
+      const paint = () => c.classList.toggle("unset", !c.value || c.value === "desconhecido");
+      c.addEventListener("change", paint);
+      paint();
+    }
+  } else {
+    c = el("input", { type: def.t || "text", placeholder: def.ph || "" });
+    c.value = val || "";
+  }
+  if (def.mono) c.classList.add("mono");
+  c.addEventListener("input", onIn);
+  c.addEventListener("change", onIn);
+  return c;
+}
+
+function buildLista(sec, lista) {
+  const box = el("div");
+  const wrap = el("div", { class: "tbl-wrap" });
+  const tbl = el("table");
+  const thead = el("thead");
+  const trh = el("tr");
+  for (const col of lista.cols) {
+    trh.appendChild(el("th", {
+      style: col.w ? `width:${col.w}` : null,
+      html: col.l + (col.req ? ' <span class="req">*</span>' : "")
+    }));
+  }
+  trh.appendChild(el("th", { style: "width:32px" }));
+  thead.appendChild(trh);
+  tbl.appendChild(thead);
+
+  const tbody = el("tbody");
+  tbl.appendChild(tbody);
+  wrap.appendChild(tbl);
+
+  state[sec.id] = state[sec.id] || {};
+  const rows = state[sec.id][lista.k] = state[sec.id][lista.k] || [];
+
+  function addRow(data = {}) {
+    const rec = data;
+    if (!rows.includes(rec)) rows.push(rec);
+    const tr = el("tr");
+    for (const col of lista.cols) {
+      const td = el("td");
+      td.appendChild(control(col, rec[col.k], e => { rec[col.k] = e.target.value; refresh(); }));
+      tr.appendChild(td);
+    }
+    const tdx = el("td");
+    const x = el("button", { class: "btn-x", type: "button", title: "Remover linha", text: "✕" });
+    x.addEventListener("click", () => {
+      const i = rows.indexOf(rec);
+      if (i > -1) rows.splice(i, 1);
+      tr.remove();
+      refresh();
+    });
+    tdx.appendChild(x);
+    tr.appendChild(tdx);
+    tbody.appendChild(tr);
+  }
+
+  if (rows.length) rows.slice().forEach(r => addRow(r));
+  else addRow({});
+
+  if (lista.titulo) {
+    box.appendChild(el("div", { class: "lab", style: "margin-top:1.1rem", text: lista.titulo }));
+  }
+  if (lista.nota) box.appendChild(el("div", { class: "hint", html: lista.nota }));
+  box.appendChild(wrap);
+
+  const add = el("button", { class: "btn btn-add", type: "button", text: "+ " + lista.add });
+  add.addEventListener("click", () => { addRow({}); refresh(); });
+  box.appendChild(add);
+  return box;
+}
+
+SECOES.forEach((sec, i) => {
+  state[sec.id] = state[sec.id] || {};
+  const s = el("section", { id: sec.id });
+  if (i === 0) s.setAttribute("open", "");
+
+  const head = el("button", { class: "sec-head", type: "button" }, [
+    el("span", { class: "n", text: String(i + 1).padStart(2, "0") }),
+    el("h2", { text: sec.titulo }),
+    el("span", { class: "chev", text: "▶" })
+  ]);
+  head.addEventListener("click", () => {
+    if (s.hasAttribute("open")) s.removeAttribute("open");
+    else s.setAttribute("open", "");
+    body.hidden = !s.hasAttribute("open");
+  });
+  s.appendChild(head);
+
+  const body = el("div", { class: "sec-body" });
+  body.hidden = i !== 0;
+
+  if (sec.nota) body.appendChild(el("div", { class: "sec-note", html: sec.nota }));
+
+  if (sec.campos) {
+    let cur = null, curW = 0;
+    for (const c of sec.campos) {
+      const w = c.w || 1;
+      if (!cur || curW + w > 2) { cur = el("div", { class: "row c2" }); body.appendChild(cur); curW = 0; }
+      const wrap = el("label");
+      if (w === 2) wrap.style.gridColumn = "1 / -1";
+      wrap.appendChild(el("span", { class: "lab", html: c.l + (c.req ? ' <span class="req">*</span>' : "") }));
+      wrap.appendChild(control(c, state[sec.id][c.k], e => { state[sec.id][c.k] = e.target.value; refresh(); }));
+      cur.appendChild(wrap);
+      curW += w;
+    }
+  }
+
+  if (sec.listas) for (const l of sec.listas) body.appendChild(buildLista(sec, l));
+
+  s.appendChild(body);
+  form.appendChild(s);
+});
+
+/* nav */
+const navOl = document.getElementById("nav");
+SECOES.forEach((sec, i) => {
+  const a = el("a", { href: "#" + sec.id, id: "nav-" + sec.id }, [
+    el("span", { class: "n", text: String(i + 1).padStart(2, "0") }),
+    el("span", { text: sec.titulo }),
+    el("span", { class: "dot" })
+  ]);
+  a.addEventListener("click", () => {
+    const s = document.getElementById(sec.id);
+    if (!s.hasAttribute("open")) s.querySelector(".sec-head").click();
+  });
+  navOl.appendChild(el("li", {}, [a]));
+});
+
+/* ============================================================
+   Validação — as pendências
+   ============================================================ */
+
+function analisar() {
+  const g = [];
+  const v = (s, k) => (state[s] && state[s][k] || "").trim();
+  const lista = (s, k) => (state[s] && state[s][k] || []).filter(r =>
+    Object.values(r).some(x => (x || "").trim()));
+
+  for (const sec of SECOES) {
+    for (const c of (sec.campos || [])) {
+      if (c.req && !v(sec.id, c.k)) g.push(["c", `${c.l} não preenchido`]);
+    }
+  }
+
+  // origem por campo — o coração do formulário
+  const campos = lista("destino", "campos_destino");
+  if (!campos.length) g.push(["c", "Nenhum campo de destino listado"]);
+  for (const c of campos) {
+    const nome = (c.campo || "campo sem nome").trim();
+    if (!c.origem) g.push(["c", `“${nome}”: origem não declarada`]);
+    else if (c.origem === "desconhecido") g.push(["c", `“${nome}”: origem desconhecida — precisa ser resolvida antes do desenvolvimento`]);
+    else if (!(c.detalhe || "").trim()) g.push(["w", `“${nome}”: falta dizer qual ${c.origem === "fonte" ? "campo da origem" : c.origem === "documento" ? "documento" : "valor"}`]);
+    if (c.origem === "documento" && (c.detalhe || "").trim())
+      g.push(["w", `“${nome}” vem de documento — de onde o robô obtém esse documento?`]);
+    if (!c.vazio) g.push(["w", `“${nome}”: falta definir o que fazer se vier vazio`]);
+  }
+
+  // reconciliação filtro ↔ De-Para
+  const dp = lista("depara", "depara");
+  const filtros = lista("fonte", "filtros");
+  const norm = s => (s || "").toUpperCase().replace(/[\s./-]/g, "");
+
+  if (dp.length) {
+    const chavesDp = new Set();
+    for (const l of dp) {
+      chavesDp.add(norm(l.de));
+      for (const a of (l.aliases || "").split(/[;,]/)) if (a.trim()) chavesDp.add(norm(a));
+    }
+    for (const f of filtros) {
+      const vals = (f.valores || "").split(/[;,]/).map(x => x.trim()).filter(Boolean);
+      if (vals.length < 2) continue;
+      const orfaos = vals.filter(x => !chavesDp.has(norm(x)));
+      if (orfaos.length && orfaos.length < vals.length) {
+        g.push(["w", `Filtro “${f.campo}”: ${orfaos.length} valor(es) sem linha no De-Para — ${orfaos.slice(0, 3).join(", ")}${orfaos.length > 3 ? "…" : ""}`]);
+      }
+    }
+    const todosValores = new Set();
+    for (const f of filtros)
+      for (const x of (f.valores || "").split(/[;,]/)) if (x.trim()) todosValores.add(norm(x));
+    if (todosValores.size) {
+      const nuncaBuscados = dp.filter(l => !todosValores.has(norm(l.de)));
+      if (nuncaBuscados.length && nuncaBuscados.length < dp.length) {
+        g.push(["w", `${nuncaBuscados.length} linha(s) do De-Para nunca são buscadas pelos filtros — ${nuncaBuscados.slice(0, 3).map(l => l.de).join(", ")}`]);
+      }
+    }
+  }
+
+  // exceções
+  const exc = lista("excecoes", "excecoes");
+  if (!exc.length) g.push(["c", "Nenhuma situação de erro mapeada"]);
+  for (const e of exc) {
+    if (!e.conta) g.push(["w", `“${(e.situacao || "situação").trim()}”: falta dizer como conta no relatório`]);
+  }
+
+  // decisões sem senão
+  for (const d of lista("fluxo", "decisoes"))
+    if ((d.se || "").trim() && !(d.senao || "").trim())
+      g.push(["w", `Decisão “${d.se}” sem o “senão” definido`]);
+
+  // titulo x escopo — o nome promete algo que um filtro exclui.
+  // Compara por radical porque o documento alterna singular e plural
+  // ("adiantamentos e compromissos" no titulo x "menos Adiantamento e Compromisso" na regra).
+  const semAcento = s => (s || "").toUpperCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+  const radical = w => semAcento(w).replace(/(OES|AES|IS|NS|ES|S)$/, "").slice(0, 8);
+
+  const radicaisNome = new Set(
+    semAcento(v("identificacao", "nome")).split(/[\s,]+/)
+      .filter(w => w.length > 5).map(radical).filter(r => r.length >= 5)
+  );
+
+  if (radicaisNome.size) {
+    for (const f of filtros) {
+      const txt = semAcento(f.valores);
+      const m = txt.match(/\b(?:MENOS|EXCETO|EXCLUINDO|FORA)\b(.*)$/);
+      if (!m) continue;
+      for (const w of m[1].split(/[\s,;]+/).filter(Boolean)) {
+        const r = radical(w);
+        if (r.length >= 5 && radicaisNome.has(r)) {
+          g.push(["c", `O nome da automação cita “${w.toLowerCase()}”, mas o filtro “${f.campo}” exclui esse valor — escopo contraditório`]);
+        }
+      }
+    }
+  }
+
+  if (v("gatilho", "gatilho_tipo") === "agendado" && !v("gatilho", "janela_proibida"))
+    g.push(["w", "Gatilho agendado sem janela proibida — existe horário em que o robô não pode rodar?"]);
+
+  return g;
+}
+
+function progresso() {
+  let tot = 0, ok = 0;
+  const v = (s, k) => (state[s] && state[s][k] || "").trim();
+  for (const sec of SECOES) {
+    for (const c of (sec.campos || [])) if (c.req) { tot++; if (v(sec.id, c.k)) ok++; }
+    for (const l of (sec.listas || [])) {
+      const rows = (state[sec.id] && state[sec.id][l.k] || [])
+        .filter(r => Object.values(r).some(x => (x || "").trim()));
+      tot++;
+      if (rows.length) {
+        ok++;
+        for (const col of l.cols) if (col.req) {
+          tot++;
+          if (rows.every(r => (r[col.k] || "").trim())) ok++;
+        }
+      }
+    }
+  }
+  return tot ? Math.round(ok / tot * 100) : 0;
+}
+
+function secTemGap(secId, gaps) {
+  const sec = SECOES.find(s => s.id === secId);
+  const v = (k) => (state[secId] && state[secId][k] || "").trim();
+  for (const c of (sec.campos || [])) if (c.req && !v(c.k)) return "gap";
+  for (const l of (sec.listas || [])) {
+    const rows = (state[secId] && state[secId][l.k] || [])
+      .filter(r => Object.values(r).some(x => (x || "").trim()));
+    if (!rows.length) return "gap";
+    for (const col of l.cols) if (col.req && !rows.every(r => (r[col.k] || "").trim())) return "gap";
+  }
+  return "done";
+}
+
+function refresh() {
+  const gaps = analisar();
+  const p = progresso();
+  document.getElementById("pct").textContent = p + "%";
+  document.getElementById("fill").style.width = p + "%";
+
+  const gl = document.getElementById("gaplist");
+  gl.textContent = "";
+  if (!gaps.length) {
+    gl.appendChild(el("div", { class: "gap-clean", text: "Nada pendente. O briefing pode ser exportado." }));
+  } else {
+    const crit = gaps.filter(x => x[0] === "c").length;
+    gl.appendChild(el("div", {
+      class: "hint", style: "margin:0 0 .5rem",
+      text: `${gaps.length} item(ns)${crit ? ` · ${crit} bloqueante(s)` : ""}`
+    }));
+    for (const [sev, txt] of gaps.slice(0, 40)) {
+      gl.appendChild(el("div", { class: "gap-item " + sev }, [
+        el("span", { class: "sev", text: sev === "c" ? "!" : "?" }),
+        el("span", { text: txt })
+      ]));
+    }
+  }
+
+  for (const sec of SECOES) {
+    const a = document.getElementById("nav-" + sec.id);
+    a.className = secTemGap(sec.id, gaps);
+  }
+  save();
+}
+
+/* ============================================================
+   Persistência e exportação
+   ============================================================ */
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    document.getElementById("status").textContent =
+      "rascunho salvo · " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  } catch (e) { /* modo privado */ }
+}
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+  catch (e) {
+    // Nunca silenciar: rascunho perdido sem aviso e pior que rascunho perdido com aviso.
+    console.error("[briefing] falha ao ler o rascunho salvo:", e);
+    return {};
+  }
+}
+
+function slug() {
+  const n = (state.identificacao && state.identificacao.nome || "briefing-rpa");
+  return n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "briefing-rpa";
+}
+
+function baixar(nome, conteudo, mime) {
+  const b = new Blob([conteudo], { type: mime + ";charset=utf-8" });
+  const u = URL.createObjectURL(b);
+  const a = el("a", { href: u, download: nome });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 1000);
+}
+
+function limpos(secId, k) {
+  return (state[secId] && state[secId][k] || [])
+    .filter(r => Object.values(r).some(x => (x || "").trim()));
+}
+
+function montarJson() {
+  const out = { _gerado_em: new Date().toISOString(), _versao_formulario: 1, pendencias: [] };
+  for (const sec of SECOES) {
+    const o = {};
+    for (const c of (sec.campos || [])) {
+      const val = (state[sec.id] && state[sec.id][c.k] || "").trim();
+      if (val) o[c.k] = val;
+    }
+    for (const l of (sec.listas || [])) {
+      const rows = limpos(sec.id, l.k);
+      if (rows.length) o[l.k] = rows;
+    }
+    if (Object.keys(o).length) out[sec.id] = o;
+  }
+  out.pendencias = analisar().map(([s, t]) => ({ severidade: s === "c" ? "bloqueante" : "atencao", item: t }));
+  return JSON.stringify(out, null, 2);
+}
+
+function montarMd() {
+  const v = (s, k) => (state[s] && state[s][k] || "").trim();
+  const L = [];
+  L.push(`# Briefing de RPA — ${v("identificacao", "nome") || "sem nome"}`);
+  L.push("");
+  L.push(`> Gerado pelo formulário de briefing em ${new Date().toLocaleDateString("pt-BR")}.`);
+  L.push("");
+
+  const gaps = analisar();
+  if (gaps.length) {
+    L.push("## ⚠ Pendências a resolver antes do desenvolvimento");
+    L.push("");
+    for (const [sev, t] of gaps) L.push(`- ${sev === "c" ? "🔴" : "🟠"} ${t}`);
+    L.push("");
+  }
+
+  for (const sec of SECOES) {
+    const linhas = [];
+    for (const c of (sec.campos || [])) {
+      const val = v(sec.id, c.k);
+      if (val) linhas.push(`| ${c.l} | ${val.replace(/\n/g, "<br>")} |`);
+    }
+    const blocos = [];
+    for (const l of (sec.listas || [])) {
+      const rows = limpos(sec.id, l.k);
+      if (!rows.length) continue;
+      const b = [];
+      b.push(`**${l.titulo}**`, "");
+      b.push("| " + l.cols.map(c => c.l).join(" | ") + " |");
+      b.push("|" + l.cols.map(() => "---").join("|") + "|");
+      for (const r of rows) {
+        b.push("| " + l.cols.map(c => {
+          let x = (r[c.k] || "").trim();
+          if (c.t === "select" && c.opts) {
+            const hit = c.opts.find(o => o[0] === x);
+            if (hit) x = hit[1];
+          }
+          return x.replace(/\|/g, "\\|") || "—";
+        }).join(" | ") + " |");
+      }
+      blocos.push(b.join("\n"));
+    }
+    if (!linhas.length && !blocos.length) continue;
+    L.push(`## ${sec.titulo}`, "");
+    if (linhas.length) { L.push("| Item | Valor |", "|---|---|", ...linhas, ""); }
+    for (const b of blocos) { L.push(b, ""); }
+  }
+  return L.join("\n");
+}
+
+document.getElementById("btnJson").addEventListener("click", () =>
+  baixar(slug() + ".json", montarJson(), "application/json"));
+document.getElementById("btnMd").addEventListener("click", () =>
+  baixar(slug() + ".md", montarMd(), "text/markdown"));
+document.getElementById("btnBoth").addEventListener("click", () => {
+  baixar(slug() + ".json", montarJson(), "application/json");
+  setTimeout(() => baixar(slug() + ".md", montarMd(), "text/markdown"), 350);
+});
+document.getElementById("btnClear").addEventListener("click", () => {
+  if (!confirm("Apagar tudo o que foi preenchido? Isso não pode ser desfeito.")) return;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  location.reload();
+});
+
+refresh();
+</script>
+
+</body>
+</html>

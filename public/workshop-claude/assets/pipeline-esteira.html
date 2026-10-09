@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}</style>
+</head>
+<body>
+<title>Esteira RPA — Grupo Bamaq</title>
+
+<style>
+  :root {
+    --ground:#F4F6F8; --surface:#FFFFFF; --sunk:#EDF0F4;
+    --ink:#161B22; --ink-mid:#4C5765; --ink-soft:#7B8695;
+    --line:#D9DFE7; --line-str:#B9C2CE;
+    --accent:#0E5D6E; --accent-w:#E2F0F3; --on-accent:#FFFFFF;
+    --crit:#A82D19; --crit-w:#FBEAE6;
+    --warn:#9A6206; --warn-w:#FBF1DF;
+    --ok:#2A6B47;   --ok-w:#E6F2EB;
+    --f-body:"Segoe UI Variable Text","Segoe UI",ui-sans-serif,system-ui,sans-serif;
+    --f-disp:"Segoe UI Variable Display","Segoe UI Semibold","Segoe UI",ui-sans-serif,system-ui,sans-serif;
+    --f-mono:"Cascadia Mono","Cascadia Code",Consolas,ui-monospace,monospace;
+    --r:3px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:#0F1319; --surface:#161B22; --sunk:#1C222B;
+      --ink:#E4E9F0; --ink-mid:#A2AEBD; --ink-soft:#78838F;
+      --line:#29313B; --line-str:#3B4552;
+      --accent:#4FA9BC; --accent-w:#12303A; --on-accent:#0B1116;
+      --crit:#E8705A; --crit-w:#351A15;
+      --warn:#D9A03F; --warn-w:#33270F;
+      --ok:#6CB98D;   --ok-w:#16301F;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0F1319;--surface:#161B22;--sunk:#1C222B;
+    --ink:#E4E9F0;--ink-mid:#A2AEBD;--ink-soft:#78838F;
+    --line:#29313B;--line-str:#3B4552;
+    --accent:#4FA9BC;--accent-w:#12303A;--on-accent:#0B1116;
+    --crit:#E8705A;--crit-w:#351A15;--warn:#D9A03F;--warn-w:#33270F;--ok:#6CB98D;--ok-w:#16301F;
+  }
+  :root[data-theme="light"]{
+    --ground:#F4F6F8;--surface:#FFFFFF;--sunk:#EDF0F4;
+    --ink:#161B22;--ink-mid:#4C5765;--ink-soft:#7B8695;
+    --line:#D9DFE7;--line-str:#B9C2CE;
+    --accent:#0E5D6E;--accent-w:#E2F0F3;--on-accent:#FFFFFF;
+    --crit:#A82D19;--crit-w:#FBEAE6;--warn:#9A6206;--warn-w:#FBF1DF;--ok:#2A6B47;--ok-w:#E6F2EB;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--f-body);
+       font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:1.75rem 1.5rem 4rem}
+
+  /* ---- masthead ---- */
+  .mast{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;
+        flex-wrap:wrap;margin-bottom:1.5rem}
+  .kicker{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.13em;
+          text-transform:uppercase;color:var(--accent);margin:0 0 .35rem}
+  h1{font-family:var(--f-disp);font-size:1.45rem;font-weight:650;letter-spacing:-.014em;
+     margin:0;text-wrap:balance;line-height:1.2}
+  .sub{font-size:13px;color:var(--ink-mid);margin:.3rem 0 0}
+  .stamp{font-family:var(--f-mono);font-size:10.5px;color:var(--ink-soft);text-align:right;
+         white-space:nowrap}
+
+  /* ---- project switcher ---- */
+  .tabs{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:1.25rem;
+        border-bottom:1px solid var(--line)}
+  .tab{padding:.45rem .8rem;background:none;border:0;border-bottom:2px solid transparent;
+       color:var(--ink-soft);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+  .tab:hover{color:var(--ink)}
+  .tab.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+  .tab .cnt{font-family:var(--f-mono);font-size:10px;opacity:.7;margin-left:.35rem}
+
+  /* ---- KPI strip ---- */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+        gap:1px;background:var(--line);border:1px solid var(--line);
+        border-radius:var(--r);overflow:hidden;margin-bottom:1.5rem}
+  .kpi{background:var(--surface);padding:.75rem .9rem}
+  .kpi .k{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;
+          text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:.25rem}
+  .kpi .v{font-family:var(--f-mono);font-size:1.35rem;font-weight:600;
+          font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
+  .kpi .n{font-size:11.5px;color:var(--ink-soft);display:block;margin-top:.1rem}
+  .v.crit{color:var(--crit)} .v.warn{color:var(--warn)} .v.ok{color:var(--ok)}
+
+  /* ---- the track (hero) ---- */
+  .track-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+             padding:1.4rem 1.2rem 1.1rem;margin-bottom:1.25rem;overflow-x:auto}
+  .track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(96px,1fr);
+         min-width:820px;position:relative}
+  .st{position:relative;padding-top:2.4rem;text-align:center}
+  /* connector */
+  .st::before{content:"";position:absolute;top:.72rem;left:-50%;width:100%;height:2px;
+              background:var(--line-str)}
+  .st:first-child::before{display:none}
+  .st.done::before,.st.now::before{background:var(--ok)}
+  .st.blocked::before{background:var(--crit)}
+  .node{position:absolute;top:0;left:50%;transform:translateX(-50%);
+        width:1.45rem;height:1.45rem;border-radius:99px;
+        background:var(--surface);border:2px solid var(--line-str);
+        display:grid;place-items:center;
+        font-family:var(--f-mono);font-size:9.5px;font-weight:700;color:var(--ink-soft)}
+  .st.done  .node{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+  .st.now   .node{background:var(--surface);border-color:var(--accent);color:var(--accent);
+                  box-shadow:0 0 0 4px var(--accent-w)}
+  .st.blocked .node{background:var(--crit);border-color:var(--crit);color:var(--surface)}
+  .st .ag{font-family:var(--f-mono);font-size:10.5px;font-weight:600;
+          letter-spacing:.02em;display:block;margin-bottom:.15rem}
+  .st.done .ag{color:var(--ok)} .st.now .ag{color:var(--accent)}
+  .st.blocked .ag{color:var(--crit)} .st.todo .ag{color:var(--ink-soft)}
+  .st .dl{font-size:10.5px;color:var(--ink-soft);display:block;line-height:1.3;
+          font-family:var(--f-mono);word-break:break-word}
+  .youare{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--line);
+          font-size:13px;color:var(--ink-mid)}
+  .youare b{color:var(--ink);font-weight:600}
+  .youare code{font-family:var(--f-mono);font-size:11.5px;background:var(--sunk);
+               padding:.08rem .3rem;border-radius:var(--r)}
+  .youare .alerta{display:inline-block;margin-top:.4rem;color:var(--crit)}
+  .youare .alerta b{color:var(--crit)}
+
+  /* ---- columns ---- */
+  .cols{display:grid;grid-template-columns:1.35fr 1fr;gap:1.25rem;align-items:start}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+        overflow:hidden}
+  .card h2{font-family:var(--f-mono);font-size:10px;letter-spacing:.13em;
+           text-transform:uppercase;color:var(--ink-soft);font-weight:600;
+           margin:0;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
+  .card .body{padding:.35rem 0}
+
+  /* stage rows */
+  .row{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:baseline;
+       padding:.55rem 1rem;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row .idx{font-family:var(--f-mono);font-size:10px;color:var(--ink-soft);
+            font-variant-numeric:tabular-nums}
+  .row .nm{font-size:13.5px}
+  .row .nm small{display:block;font-family:var(--f-mono);font-size:10.5px;
+                 color:var(--ink-soft);margin-top:.1rem;word-break:break-all}
+  .pill{font-family:var(--f-mono);font-size:9.5px;font-weight:700;letter-spacing:.05em;
+        text-transform:uppercase;padding:.16rem .42rem;border-radius:var(--r);white-space:nowrap}
+  .pill.done{background:var(--ok-w);color:var(--ok)}
+  .pill.now{background:var(--accent-w);color:var(--accent)}
+  .pill.blocked{background:var(--crit-w);color:var(--crit)}
+  .pill.todo{background:var(--sunk);color:var(--ink-soft)}
+
+  /* blockers */
+  .blk{display:grid;grid-template-columns:auto 1fr;gap:.6rem;padding:.6rem 1rem;
+       border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.45}
+  .blk:last-child{border-bottom:0}
+  .blk .sev{font-family:var(--f-mono);font-size:9.5px;font-weight:700;padding-top:2px}
+  .blk.c .sev{color:var(--crit)} .blk.w .sev{color:var(--warn)} .blk.m .sev{color:var(--ink-soft)}
+  .blk .t b{display:block;font-weight:600;margin-bottom:.1rem}
+  .blk .t span{color:var(--ink-mid)}
+  .empty{padding:.9rem 1rem;font-size:12.5px;color:var(--ink-soft)}
+
+  /* phases */
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;
+     color:var(--ink-soft);font-weight:600;text-align:left;padding:.4rem 1rem;
+     border-bottom:1px solid var(--line)}
+  td{padding:.42rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;
+         white-space:nowrap}
+  .bar{height:3px;background:var(--sunk);border-radius:99px;overflow:hidden;margin-top:.3rem}
+  .bar i{display:block;height:100%;background:var(--accent)}
+
+  .foot{margin-top:1.5rem;font-size:11.5px;color:var(--ink-soft);
+        border-top:1px solid var(--line);padding-top:.8rem}
+  .foot code{font-family:var(--f-mono);font-size:11px;background:var(--sunk);
+             padding:.1rem .3rem;border-radius:var(--r)}
+
+  @media (max-width:880px){
+    .cols{grid-template-columns:1fr}
+    .wrap{padding:1.25rem 1rem 3rem}
+  }
+</style>
+
+<div class="wrap">
+  <div class="mast">
+    <div>
+      <p class="kicker">Grupo Bamaq · Esteira de RPA</p>
+      <h1 id="pnome">—</h1>
+      <p class="sub" id="psub"></p>
+    </div>
+    <div class="stamp" id="stamp"></div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="track-box">
+    <div class="track" id="track"></div>
+    <div class="youare" id="youare"></div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h2>Etapas e entregáveis</h2>
+      <div class="body" id="etapas"></div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:1.25rem">
+        <h2>Bloqueios e lacunas</h2>
+        <div class="body" id="bloqueios"></div>
+      </div>
+      <div class="card">
+        <h2>Fases do plano</h2>
+        <div class="body" id="fases"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+"use strict";
+const DADOS = /*__DATA__*/{"gerado":"2026-08-11T07:19:11","projetos":[{"rpa":"rpa_lancamentos_fiscais_nbs","nome":"RPA - Lançamento de notas fiscais no NBS","po":"Ana Catarina Pazzini","area":"Fiscal/Contábil — Processos Fiscais","prazo":"2026-08-21","etapas":[{"agente":"Intake","entregavel":"briefing.md","status":"now","achado":null,"motivo":null},{"agente":"Discovery","entregavel":"discovery.md","status":"done","achado":"discovery-fase-0.md","motivo":null},{"agente":"Arquiteto","entregavel":"arquitetura.md","status":"todo","achado":null,"motivo":null},{"agente":"Planner","entregavel":"plano.md","status":"done","achado":"plano-desenvolvimento.md","motivo":null},{"agente":"Mapper","entregavel":"mapa-*.md","status":"done","achado":"companyBranchExercise.txt","motivo":null},{"agente":"Dev","entregavel":"—","status":"todo","achado":null,"motivo":null},{"agente":"Test","entregavel":"testes.md","status":"todo","achado":null,"motivo":null},{"agente":"Deploy","entregavel":"deploy.md","status":"todo","achado":null,"motivo":null},{"agente":"Document","entregavel":"next-session.md","status":"done","achado":"next-session.md","motivo":null}],"bloqueios":[{"id":"G1","sev":"c","titulo":"Chave de acesso, série e CFOP não existem no Sydle","nota":""},{"id":"G2","sev":"w","titulo":"Query não extrai nº da NF nem data de emissão","nota":""},{"id":"G3","sev":"w","titulo":"Faltam 2 dos 13 estabelecimentos","nota":""},{"id":"G4","sev":"w","titulo":"Tipos de processo do filtro × De-Para do ANEXO 1 não batem","nota":""},{"id":"G5","sev":"w","titulo":"Contradição de escopo: adiantamentos e compromissos","nota":""},{"id":"G6","sev":"m","titulo":"Flag \"lançar pelo robô\" extraída mas não filtrada","nota":""},{"id":"G7","sev":"m","titulo":"`alcada` provavelmente mapeada no campo errado","nota":""},{"id":"G8","sev":"w","titulo":"Controls UIA cobrem só a aba Capa","nota":""},{"id":"G9","sev":"c","titulo":"`utils/` está no `.gitignore`","nota":""},{"id":"G10","sev":"c","titulo":"Credencial em texto plano no `.env`","nota":""}],"fases":[{"n":"0","titulo":"Discovery e revisão do legado","horas":4,"status":"Análise concluída  aguardando validação da Ana"},{"n":"1","titulo":"Consulta e tratamento dos dados do Sydle","horas":13,"status":"Não iniciada"},{"n":"2","titulo":"Base do robô e acesso ao NBS","horas":12,"status":"Não iniciada"},{"n":"3","titulo":"Cadastro da nota fiscal no NBS","horas":42,"status":"Bloqueada por G1"},{"n":"4","titulo":"Testes e validação com a área fiscal","horas":9,"status":"Não iniciada"},{"n":"5","titulo":"Implantação, agendamento e handover","horas":4,"status":"Não iniciada"}],"fasesTravadas":[{"n":"3","titulo":"Cadastro da nota fiscal no NBS","horas":42,"porque":"G1"}],"fontes":["discovery-fase-0.md","plano-desenvolvimento.md","companyBranchExercise.txt","next-session.md"]}]}/*__END__*/;
+
+const el = (t, a = {}, k = []) => {
+  const n = document.createElement(t);
+  for (const [x, v] of Object.entries(a)) {
+    if (x === "class") n.className = v;
+    else if (x === "html") n.innerHTML = v;
+    else if (x === "text") n.textContent = v;
+    else if (v != null) n.setAttribute(x, v);
+  }
+  for (const c of [].concat(k)) if (c) n.appendChild(c);
+  return n;
+};
+
+const ORDEM = ["done", "now", "blocked", "todo"];
+const ROTULO = { done: "feito", now: "agora", blocked: "travado", todo: "a fazer" };
+
+let atual = 0;
+
+function diasAte(iso) {
+  if (!iso) return null;
+  const alvo = new Date(iso + "T00:00:00");
+  if (isNaN(alvo)) return null;
+  const hoje = new Date(DADOS.gerado);
+  return Math.round((alvo - new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) / 864e5);
+}
+
+function render() {
+  const p = DADOS.projetos[atual];
+  if (!p) return;
+
+  document.getElementById("pnome").textContent = p.nome || p.rpa;
+  const partes = [];
+  if (p.rpa && p.nome !== p.rpa) partes.push(p.rpa);
+  if (p.po) partes.push("PO " + p.po);
+  if (p.area) partes.push(p.area);
+  document.getElementById("psub").textContent = partes.join(" · ");
+
+  const g = new Date(DADOS.gerado);
+  document.getElementById("stamp").innerHTML =
+    "gerado " + g.toLocaleDateString("pt-BR") + " " +
+    g.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) +
+    "<br>lido do disco";
+
+  // ---- tabs
+  const tabs = document.getElementById("tabs");
+  tabs.textContent = "";
+  DADOS.projetos.forEach((q, i) => {
+    const feitos = q.etapas.filter(e => e.status === "done").length;
+    const b = el("button", { class: "tab" + (i === atual ? " on" : ""), type: "button" }, [
+      el("span", { text: q.nome || q.rpa }),
+      el("span", { class: "cnt", text: `${feitos}/${q.etapas.length}` })
+    ]);
+    b.addEventListener("click", () => { atual = i; render(); });
+    tabs.appendChild(b);
+  });
+  tabs.style.display = DADOS.projetos.length > 1 ? "flex" : "none";
+
+  // ---- KPIs
+  const feitos = p.etapas.filter(e => e.status === "done").length;
+  const pct = Math.round(feitos / p.etapas.length * 100);
+  const trava = p.bloqueios.filter(b => b.sev === "c").length;
+  const dias = diasAte(p.prazo);
+  const hFeitas = (p.fases || []).filter(f => /conclu/i.test(f.status || "")).reduce((s, f) => s + (f.horas || 0), 0);
+  const hTotal = (p.fases || []).reduce((s, f) => s + (f.horas || 0), 0);
+
+  const kpis = document.getElementById("kpis");
+  kpis.textContent = "";
+  const add = (k, v, n, cls) => kpis.appendChild(el("div", { class: "kpi" }, [
+    el("span", { class: "k", text: k }),
+    el("span", { class: "v" + (cls ? " " + cls : ""), text: v }),
+    n ? el("span", { class: "n", text: n }) : null
+  ]));
+
+  add("Progresso", pct + "%", `${feitos} de ${p.etapas.length} etapas`);
+  add("Bloqueios", String(trava), trava ? "críticos em aberto" : "nenhum crítico", trava ? "crit" : "ok");
+  if (hTotal) add("Horas", `${hFeitas}/${hTotal}`, "concluídas do plano");
+  if (dias !== null) {
+    add("Prazo", dias < 0 ? `${Math.abs(dias)}d` : `${dias}d`,
+        dias < 0 ? "em atraso" : "restantes · " + p.prazo.split("-").reverse().join("/"),
+        dias < 0 ? "crit" : dias <= 3 ? "warn" : null);
+  }
+
+  // ---- track
+  const track = document.getElementById("track");
+  track.textContent = "";
+  p.etapas.forEach((e, i) => {
+    track.appendChild(el("div", { class: "st " + e.status }, [
+      el("span", { class: "node", text: e.status === "done" ? "✓" : e.status === "blocked" ? "!" : String(i + 1) }),
+      el("span", { class: "ag", text: e.agente }),
+      el("span", { class: "dl", text: e.entregavel })
+    ]));
+  });
+
+  // ---- "você está aqui"
+  const agora = p.etapas.find(e => e.status === "now");
+  const ya = document.getElementById("youare");
+  const linhas = [];
+
+  if (!agora) {
+    linhas.push("<b>Esteira completa.</b> Todos os entregáveis presentes.");
+  } else {
+    linhas.push(`<b>Próximo passo: ${agora.agente}</b> — produzir <code>${agora.entregavel}</code>.`);
+  }
+
+  // Trava real = fase que o PLANO declara bloqueada. Nao confundir com a etapa da esteira.
+  const tr = p.fasesTravadas || [];
+  if (tr.length) {
+    const h = tr.reduce((s, f) => s + (f.horas || 0), 0);
+    linhas.push(
+      `<span class="alerta"><b>${tr.length} fase(s) do plano travada(s)</b> — ` +
+      tr.map(f => `Fase ${f.n} (${f.titulo}${f.porque ? ", por " + f.porque : ""})`).join(" · ") +
+      (h ? ` — ${h}h paradas` : "") +
+      ". A esteira segue nas etapas que não dependem disso.</span>"
+    );
+  } else if (trava) {
+    linhas.push(`<span class="alerta"><b>${trava} lacuna(s) bloqueante(s) em aberto</b> no discovery, ` +
+                `sem fase do plano marcada como travada. Confirmar impacto.</span>`);
+  }
+  ya.innerHTML = linhas.join("<br>");
+
+  // ---- etapas
+  const box = document.getElementById("etapas");
+  box.textContent = "";
+  p.etapas.forEach((e, i) => {
+    box.appendChild(el("div", { class: "row" }, [
+      el("span", { class: "idx", text: String(i + 1).padStart(2, "0") }),
+      el("span", { class: "nm" }, [
+        el("span", { text: e.agente }),
+        el("small", { text: e.achado || e.entregavel })
+      ]),
+      el("span", { class: "pill " + e.status, text: ROTULO[e.status] })
+    ]));
+  });
+
+  // ---- bloqueios
+  const bb = document.getElementById("bloqueios");
+  bb.textContent = "";
+  if (!p.bloqueios.length) {
+    bb.appendChild(el("div", { class: "empty", text: "Nenhum bloqueio registrado." }));
+  } else {
+    p.bloqueios.forEach(b => {
+      bb.appendChild(el("div", { class: "blk " + b.sev }, [
+        el("span", { class: "sev", text: b.id || (b.sev === "c" ? "!" : "?") }),
+        el("span", { class: "t" }, [
+          el("b", { text: b.titulo }),
+          b.nota ? el("span", { text: b.nota }) : null
+        ])
+      ]));
+    });
+  }
+
+  // ---- fases
+  const fb = document.getElementById("fases");
+  fb.textContent = "";
+  if (!(p.fases || []).length) {
+    fb.appendChild(el("div", { class: "empty", text: "Plano de fases não encontrado." }));
+  } else {
+    const t = el("table");
+    t.appendChild(el("thead", {}, [el("tr", {}, [
+      el("th", { text: "Fase" }), el("th", { text: "Status" }), el("th", { text: "h", style: "text-align:right" })
+    ])]));
+    const tb = el("tbody");
+    p.fases.forEach(f => {
+      const st = /conclu/i.test(f.status) ? "done" : /bloque/i.test(f.status) ? "blocked"
+               : /andam|execu/i.test(f.status) ? "now" : "todo";
+      tb.appendChild(el("tr", {}, [
+        el("td", { text: `${f.n} — ${f.titulo}` }),
+        el("td", {}, [el("span", { class: "pill " + st, text: ROTULO[st] })]),
+        el("td", { class: "num", text: f.horas || "—" })
+      ]));
+    });
+    t.appendChild(tb);
+    fb.appendChild(t);
+  }
+
+  document.getElementById("foot").innerHTML =
+    "Progresso derivado dos arquivos em disco, não declarado à mão. " +
+    "Regerar com <code>build-pipeline.ps1</code> após cada entrega. " +
+    (p.fontes && p.fontes.length ? "Fontes lidas: <code>" + p.fontes.join("</code> <code>") + "</code>." : "");
+}
+
+render();
+</script>
+
+</body>
+</html>
