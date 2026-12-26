@@ -134,7 +134,7 @@ export const experiences: Experience[] = [
     period: "dez 2026 — atual",
     current: true,
     description:
-      "Desenvolvo produtos digitais para o esporte, na web e no mobile, com IA aplicada ao desenvolvimento. Entre os projetos está o Vida Atleta, plataforma de natação da CBDA (Confederação Brasileira de Desportos Aquáticos).",
+      "Desenvolvo produtos digitais para o esporte, na web e no mobile, com IA aplicada ao desenvolvimento. Entre os projetos está o Vida Atleta, plataforma dos esportes aquáticos do Brasil, da Confederação Brasileira de Desportos Aquáticos.",
   },
   {
     company: "Sebrae Minas",
