@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { profile, skills, experiences, education } from "../src/data/profile.ts";
+import { profile, cvHeadline, cvAbout, skills, experiences, education } from "../src/data/profile.ts";
 
 const CHROME = process.env.CHROME ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const out = fileURLToPath(new URL("../public/Guilherme-Patrick-CV.pdf", import.meta.url));
@@ -23,12 +23,12 @@ h3{font-size:10.5pt;margin:6pt 0 1pt;break-after:avoid}p{margin:2pt 0}ul{margin:
 a{color:inherit;text-decoration:none}.t{font-size:12pt;font-weight:bold;color:#0e7490}
 </style>
 <h1>${profile.name}</h1>
-<p class="t">${esc(profile.headline)}</p>
+<p class="t">${esc(cvHeadline)}</p>
 <p>${esc(profile.location)}<br>
 E-mail: ${a(`mailto:${profile.email}`, profile.email)} | Telefone: ${profile.phone}<br>
 LinkedIn: ${a(profile.linkedin, bare(profile.linkedin))} | GitHub: ${a(profile.github, bare(profile.github))}<br>
 Portfólio: ${a("https://guilhermepatrick.github.io", "guilhermepatrick.github.io")}</p>
-<h2>Resumo profissional</h2><p>${esc(profile.about)}</p>
+<h2>Resumo profissional</h2>${cvAbout.map((p) => `<p>${esc(p)}</p>`).join("")}
 <h2>Experiência profissional</h2>
 ${experiences
   .map(

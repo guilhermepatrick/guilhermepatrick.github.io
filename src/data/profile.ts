@@ -14,6 +14,13 @@ export const profile = {
     "Construo IA aplicada e automação que rodam em produção. Fui responsável por um parque de 26 robôs de RPA — fiscal, financeiro e comercial —, que segue em operação sobre o orquestrador e a biblioteca comum que desenvolvi, e criei uma esteira de agentes de IA com papéis, ADRs e gates para construir e sustentar cada robô. Também desenvolvo pipelines multi-agente com Google ADK e aplicações web. SQL e Power BI entram como apoio, para levar o dado até a decisão.",
 } as const;
 
+// Título e resumo (um parágrafo por item) do CV em PDF (scripts/gen-cv.mjs). O site usa profile.headline e profile.about.
+export const cvHeadline = "Engenheiro de IA e Full Stack";
+export const cvAbout = [
+  "Crio soluções de IA, automação e software que entram na rotina das empresas.",
+  "Já trabalhei em projetos para Bamaq, Petrobras, Vale, UFMG, DELP e AeC. Hoje também desenvolvo produtos digitais para o esporte, como o Vida Atleta, plataforma dos esportes aquáticos do Brasil, e toco a UAIMiND, minha empresa de tecnologia.",
+];
+
 export const skills: { group: string; items: string[] }[] = [
   {
     group: "Engenharia de IA / Agentes",
