@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 401" width="1200" height="401" font-family="Inter, system-ui, sans-serif">
+<defs><radialGradient id="bg" cx="50%" cy="35%" r="85%"><stop offset="0%" stop-color="#13131c"/><stop offset="100%" stop-color="#0b0b12"/></radialGradient>
+<marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#9a9cb0"/></marker></defs>
+<rect width="1200" height="401" fill="url(#bg)"/>
+<text x="40" y="46" font-size="13" fill="#f6c177" font-family="monospace">// como_o_orquestrador_funciona</text>
+<text x="40" y="76" font-size="22" font-weight="800" fill="#e8e9f5">Agenda, dispara e acompanha cada robô — do horário marcado ao app.log</text>
+<text x="40" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">1 · AGENDAR</text>
+<rect x="40" y="128" width="253" height="72" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="40" y="128" width="4" height="72" rx="2" fill="#7c93ff"/>
+<text x="58" y="151" font-size="14.5" font-weight="700" fill="#e8e9f5">Celery Beat</text>
+<text x="58" y="172" font-size="12" fill="#9a9cb0">horário por robô</text>
+<text x="58" y="191" font-size="12" fill="#9a9cb0">ou disparo via API</text>
+<rect x="40" y="214" width="253" height="72" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="40" y="214" width="4" height="72" rx="2" fill="#7c93ff"/>
+<text x="58" y="237" font-size="14.5" font-weight="700" fill="#e8e9f5">RabbitMQ</text>
+<text x="58" y="258" font-size="12" fill="#9a9cb0">fila de execuções</text>
+<text x="58" y="277" font-size="12" fill="#9a9cb0">worker assíncrono</text>
+<line x1="297" y1="148" x2="323" y2="148" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="329" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">2 · CONTROLAR</text>
+<rect x="329" y="128" width="253" height="91" rx="12" fill="#16161f" stroke="#c4a7e7" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="329" y="128" width="4" height="91" rx="2" fill="#c4a7e7"/>
+<text x="347" y="151" font-size="14.5" font-weight="700" fill="#e8e9f5">Django + Admin</text>
+<text x="347" y="172" font-size="12" fill="#9a9cb0">cadastro robô ↔ VM</text>
+<text x="347" y="191" font-size="12" fill="#9a9cb0">status de cada execução</text>
+<text x="347" y="210" font-size="12" fill="#9a9cb0">SQL Server</text>
+<rect x="329" y="233" width="253" height="72" rx="12" fill="#16161f" stroke="#c4a7e7" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="329" y="233" width="4" height="72" rx="2" fill="#c4a7e7"/>
+<text x="347" y="256" font-size="14.5" font-weight="700" fill="#e8e9f5">API de status</text>
+<text x="347" y="277" font-size="12" fill="#9a9cb0">robô reporta início,</text>
+<text x="347" y="296" font-size="12" fill="#9a9cb0">fim, erro e relatório</text>
+<line x1="586" y1="148" x2="612" y2="148" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="618" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">3 · EXECUTAR</text>
+<rect x="618" y="128" width="253" height="72" rx="12" fill="#16161f" stroke="#f6c177" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="618" y="128" width="4" height="72" rx="2" fill="#f6c177"/>
+<text x="636" y="151" font-size="14.5" font-weight="700" fill="#e8e9f5">VMs Windows (GCP)</text>
+<text x="636" y="172" font-size="12" fill="#9a9cb0">4 de produção + 1 homolog</text>
+<text x="636" y="191" font-size="12" fill="#9a9cb0">faixa gráfica por VM</text>
+<rect x="618" y="214" width="253" height="72" rx="12" fill="#16161f" stroke="#f6c177" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="618" y="214" width="4" height="72" rx="2" fill="#f6c177"/>
+<text x="636" y="237" font-size="14.5" font-weight="700" fill="#e8e9f5">.ps1 de disparo</text>
+<text x="636" y="258" font-size="12" fill="#9a9cb0">git pull + venv</text>
+<text x="636" y="277" font-size="12" fill="#9a9cb0">a cada rodada</text>
+<line x1="875" y1="148" x2="901" y2="148" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="907" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">4 · SUSTENTAR</text>
+<rect x="907" y="128" width="253" height="91" rx="12" fill="#16161f" stroke="#38e1d6" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="907" y="128" width="4" height="91" rx="2" fill="#38e1d6"/>
+<text x="925" y="151" font-size="14.5" font-weight="700" fill="#e8e9f5">Painel de sustentação</text>
+<text x="925" y="172" font-size="12" fill="#9a9cb0">app.log lido da VM</text>
+<text x="925" y="191" font-size="12" fill="#9a9cb0">erros agrupados por tipo</text>
+<text x="925" y="210" font-size="12" fill="#9a9cb0">screenshots do robô</text>
+<rect x="907" y="233" width="253" height="72" rx="12" fill="#16161f" stroke="#38e1d6" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="907" y="233" width="4" height="72" rx="2" fill="#38e1d6"/>
+<text x="925" y="256" font-size="14.5" font-weight="700" fill="#e8e9f5">Chamados</text>
+<text x="925" y="277" font-size="12" fill="#9a9cb0">dossiê pronto p/ análise</text>
+<text x="925" y="296" font-size="12" fill="#9a9cb0">só leitura</text>
+<line x1="40" y1="339" x2="1160" y2="339" stroke="#9a9cb0" stroke-opacity="0.25"/>
+<text x="40" y="367" font-size="13" fill="#9a9cb0" font-family="monospace">Django · Celery · RabbitMQ · SQL Server · Docker · 18 mil+ execuções registradas</text>
+</svg>

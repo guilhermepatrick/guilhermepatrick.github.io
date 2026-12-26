@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 255" width="560" height="255" font-family="Inter, system-ui, sans-serif">
+<defs><radialGradient id="bg" cx="30%" cy="20%" r="95%"><stop offset="0%" stop-color="#171723"/><stop offset="100%" stop-color="#0b0b12"/></radialGradient></defs>
+<rect width="560" height="255" fill="url(#bg)"/>
+<circle cx="470" cy="40" r="120" fill="#c4a7e7" fill-opacity="0.07"/>
+<text x="32" y="68" font-size="15" fill="#c4a7e7" font-family="monospace">// robôs_comerciais</text>
+<text x="32" y="112" font-size="38" font-weight="800" fill="#e8e9f5">Comercial &amp; Operação</text>
+<rect x="32" y="150" width="57" height="34" rx="9" fill="#16161f" stroke="#c4a7e7" stroke-opacity="0.6" stroke-width="1.5"/>
+<text x="42" y="172" font-size="15" fill="#e8e9f5" font-family="monospace">lead</text>
+<text x="95" y="173" font-size="15" fill="#9a9cb0">→</text>
+<rect x="115" y="150" width="48" height="34" rx="9" fill="#16161f" stroke="#c4a7e7" stroke-opacity="0.6" stroke-width="1.5"/>
+<text x="125" y="172" font-size="15" fill="#e8e9f5" font-family="monospace">CRM</text>
+<text x="168" y="173" font-size="15" fill="#9a9cb0">→</text>
+<rect x="188" y="150" width="94" height="34" rx="9" fill="#16161f" stroke="#c4a7e7" stroke-opacity="0.6" stroke-width="1.5"/>
+<text x="198" y="172" font-size="15" fill="#e8e9f5" font-family="monospace">proposta</text>
+<text x="288" y="173" font-size="15" fill="#9a9cb0">→</text>
+<rect x="308" y="150" width="38" height="34" rx="9" fill="#16161f" stroke="#c4a7e7" stroke-opacity="0.6" stroke-width="1.5"/>
+<text x="318" y="172" font-size="15" fill="#e8e9f5" font-family="monospace">OS</text>
+</svg>

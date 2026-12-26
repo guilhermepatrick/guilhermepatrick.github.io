@@ -44,6 +44,9 @@ export default function ProjectModal({
             <h3 className="mt-1 text-lg font-semibold sm:text-xl">
               {project.title}
             </h3>
+            <p className="mt-2 inline-block rounded border border-accent/40 bg-accent/10 px-2 py-0.5 font-mono text-xs font-medium text-accent">
+              Dados de exemplo
+            </p>
           </div>
           <div className="flex items-center gap-2">
             {project.embedUrl && (

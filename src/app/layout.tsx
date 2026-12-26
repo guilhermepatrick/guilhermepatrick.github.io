@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Guilherme Patrick — Analista de Dados | Power BI · SQL · Python",
+  title: "Guilherme Patrick — Engenheiro de IA Aplicada e Automação",
   description:
-    "Portfólio de Guilherme Patrick, Analista de Dados. Dashboards interativos em Power BI sobre SQL Server, KPIs e Business Intelligence.",
+    "Portfólio de Guilherme Patrick, Engenheiro de IA Aplicada e Automação. Foi responsável por 26 robôs de RPA e pelo orquestrador deles, agentes LLM (Claude Code, Google ADK) e aplicações web, com SQL e Power BI como apoio.",
 };
 
 export default function RootLayout({

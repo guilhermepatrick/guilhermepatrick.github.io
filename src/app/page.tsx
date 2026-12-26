@@ -10,6 +10,7 @@ import {
   sqlProcedures,
 } from "@/data/engineering";
 import { aiProjects, type Shot } from "@/data/ai";
+import { rpaProjects } from "@/data/rpa";
 import { webProjects } from "@/data/web";
 import ProjectModal from "@/components/ProjectModal";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -65,11 +66,11 @@ function Nav() {
           <span className="grid h-9 w-9 place-items-center rounded-md border border-accent/40 bg-accent/10 font-mono text-sm font-bold text-accent">
             GP
           </span>
-          <span className="hidden font-mono text-sm tracking-wide sm:inline">
+          <span className="hidden font-mono text-sm tracking-wide sm:inline md:hidden lg:inline">
             guilherme.patrick
           </span>
         </a>
-        <nav className="hidden items-center gap-8 font-mono text-sm text-muted md:flex">
+        <nav className="hidden items-center gap-4 font-mono text-xs text-muted md:flex lg:gap-8 lg:text-sm">
           {links.map(([label, id]) => (
             <a
               key={id}
@@ -166,15 +167,16 @@ function Hero() {
 
 /* ---------------- Tech Stack ---------------- */
 const TECH: { name: string; logo: string }[] = [
-  { name: "Power BI", logo: "/logos/powerbi.svg" },
-  { name: "SQL Server", logo: "/logos/sqlserver.svg" },
   { name: "Python", logo: "/logos/python.svg" },
+  { name: "Google ADK", logo: "/logos/google-adk.svg" },
   { name: "Pandas", logo: "/logos/pandas.svg" },
   { name: "Azure", logo: "/logos/azure.svg" },
   { name: "TypeScript", logo: "/logos/typescript.svg" },
   { name: "React", logo: "/logos/react.svg" },
   { name: "Next.js", logo: "/logos/nextjs.svg" },
   { name: "JavaScript", logo: "/logos/javascript.svg" },
+  { name: "Power BI", logo: "/logos/powerbi.svg" },
+  { name: "SQL Server", logo: "/logos/sqlserver.svg" },
   { name: "Git", logo: "/logos/git.svg" },
   { name: "Figma", logo: "/logos/figma.svg" },
 ];
@@ -187,16 +189,16 @@ function TechStack() {
         {TECH.map((t) => (
           <div
             key={t.name}
-            className="group flex items-center gap-3 rounded-xl border border-[var(--border)] bg-surface px-4 py-3.5 transition hover:-translate-y-0.5 hover:border-accent/40"
+            className="group flex items-center gap-2 rounded-xl border border-[var(--border)] bg-surface px-3 py-3.5 sm:gap-3 sm:px-4 transition hover:-translate-y-0.5 hover:border-accent/40"
           >
             <img
               src={t.logo}
               alt={t.name}
               width={28}
               height={28}
-              className="h-7 w-7 shrink-0 object-contain transition group-hover:scale-110"
+              className="h-6 w-6 shrink-0 object-contain transition group-hover:scale-110 sm:h-7 sm:w-7"
             />
-            <span className="font-mono text-sm text-foreground">{t.name}</span>
+            <span className="font-mono text-xs text-foreground sm:text-sm">{t.name}</span>
           </div>
         ))}
       </div>
@@ -297,10 +299,10 @@ function Process() {
           dando rastreabilidade e autonomia ao time.
         </p>
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* camada de dados (SQL) */}
           <div>
-            <p className="font-mono text-sm text-accent">
+            <p className="break-words font-mono text-sm text-accent">
               {"// camada_de_dados_·_sql_server"}
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -349,7 +351,7 @@ function Process() {
   );
 }
 
-/* ---------------- Projetos (Power BI + IA + Web) ---------------- */
+/* ---------------- Projetos (IA + RPA + Web + Power BI) ---------------- */
 const cardClass =
   "group flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-surface text-left transition hover:-translate-y-1 hover:border-accent/40";
 
@@ -394,6 +396,7 @@ function CardBody({
   kpis,
   stack,
   cta,
+  sampleData,
 }: {
   category: string;
   title: string;
@@ -401,16 +404,22 @@ function CardBody({
   kpis: { label: string; value: string }[];
   stack: string[];
   cta: string;
+  sampleData?: boolean;
 }) {
   return (
     <div className="flex flex-1 flex-col p-5">
       <p className="eyebrow">{category}</p>
       <h3 className="mt-2 text-xl font-semibold">{title}</h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{summary}</p>
+      {sampleData && (
+        <p className="mt-4 self-start rounded border border-accent/40 bg-accent/10 px-2 py-0.5 font-mono text-xs font-medium text-accent">
+          Dados de exemplo
+        </p>
+      )}
       <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--border)]">
         {kpis.map((k) => (
-          <div key={k.label} className="bg-surface p-2.5">
-            <p className="font-mono text-sm font-semibold text-foreground">
+          <div key={k.label} className="hyphens-auto break-words bg-surface p-2 sm:p-2.5">
+            <p className="font-mono text-xs font-semibold text-foreground sm:text-sm">
               {k.value}
             </p>
             <p className="mt-0.5 text-[10px] leading-tight text-muted">
@@ -467,42 +476,38 @@ function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
         num="02"
         comment="// projetos"
         title="Projetos"
-        desc="Dashboards de Power BI, engenharia de IA e aplicações web. Clique para abrir o relatório, ver as telas ou acessar o site."
+        desc="Agentes de IA, robôs de RPA em operação, aplicações web e dashboards de Power BI com dados de exemplo. Clique para ver a arquitetura, acessar o site ou abrir o relatório."
       />
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {/* Power BI — abre o relatório no modal */}
-        {projects.map((p) => (
-          <button key={p.id} onClick={() => onOpen(p)} className={cardClass}>
-            <CardCover preview={p.preview ?? "/dashboards/suprimentos-preview.png"} accent={p.accent} badge="Power BI" />
-            <CardBody
-              category={p.category}
-              title={p.title}
-              summary={p.summary}
-              kpis={p.kpis}
-              stack={p.stack}
-              cta="> abrir_dashboard"
-            />
-          </button>
-        ))}
-
-        {/* IA — abre a galeria de telas */}
-        {aiProjects.map((p) => (
-          <button
-            key={p.id}
-            onClick={() => setGallery({ shots: p.shots, index: 0 })}
-            className={cardClass}
-          >
-            <CardCover preview={p.preview} accent={p.accent} badge="IA" logo={p.logo} />
-            <CardBody
-              category={p.category}
-              title={p.title}
-              summary={p.summary}
-              kpis={p.kpis}
-              stack={p.stack}
-              cta="> ver_telas"
-            />
-          </button>
-        ))}
+        {/* IA e RPA — abre a galeria de telas, ou a página ao vivo quando há href */}
+        {[...aiProjects, ...rpaProjects].map((p) => {
+          const content = (
+            <>
+              <CardCover preview={p.preview} accent={p.accent} badge={p.badge ?? "IA"} logo={p.logo} />
+              <CardBody
+                category={p.category}
+                title={p.title}
+                summary={p.summary}
+                kpis={p.kpis}
+                stack={p.stack}
+                cta={p.href ? "> abrir_workshop" : "> ver_detalhes"}
+              />
+            </>
+          );
+          return p.href ? (
+            <a key={p.id} href={p.href} target="_blank" rel="noreferrer" className={cardClass}>
+              {content}
+            </a>
+          ) : (
+            <button
+              key={p.id}
+              onClick={() => setGallery({ shots: p.shots, index: 0 })}
+              className={cardClass}
+            >
+              {content}
+            </button>
+          );
+        })}
 
         {/* Web — abre o site ao vivo */}
         {webProjects.map((p) => (
@@ -517,6 +522,22 @@ function Projects({ onOpen }: { onOpen: (p: Project) => void }) {
               cta="> abrir_site"
             />
           </a>
+        ))}
+
+        {/* Power BI — abre o relatório no modal */}
+        {projects.map((p) => (
+          <button key={p.id} onClick={() => onOpen(p)} className={cardClass}>
+            <CardCover preview={p.preview ?? "/dashboards/suprimentos-preview.png"} accent={p.accent} badge="Power BI" />
+            <CardBody
+              category={p.category}
+              title={p.title}
+              summary={p.summary}
+              kpis={p.kpis}
+              stack={p.stack}
+              cta="> abrir_dashboard"
+              sampleData
+            />
+          </button>
         ))}
       </div>
 
@@ -600,11 +621,11 @@ function ExperienceSection() {
         num="04"
         comment="// trajetória"
         title="Experiência profissional"
-        desc="Foco em Business Intelligence e Engenharia de Dados."
+        desc="IA aplicada e automação na frente; SQL e BI como apoio."
       />
       <div className="mt-12 space-y-px overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--border)]">
         {experiences.map((e) => (
-          <div key={e.company} className="bg-surface p-7">
+          <div key={e.company + e.period} className="bg-surface p-7">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="text-xl font-semibold">
                 {e.role} <span className="text-muted">· {e.company}</span>
@@ -619,6 +640,28 @@ function ExperienceSection() {
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
               {e.description}
             </p>
+            {e.projects && (
+              <ul className="mt-5 grid gap-x-8 gap-y-5 md:grid-cols-2">
+                {e.projects.map((p) => (
+                  <li key={p.name} className="border-l-2 border-accent/40 pl-4">
+                    <h4 className="font-medium">{p.name}</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">
+                      {p.description}
+                    </p>
+                    {p.link && (
+                      <a
+                        href={p.link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-1.5 inline-block break-all font-mono text-xs text-accent transition hover:text-accent-soft"
+                      >
+                        {p.link.label} ↗
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
             {e.link && (
               <a
                 href={e.link.href}
@@ -652,20 +695,20 @@ function Contact() {
           num="05"
           comment="// contato"
           title="Vamos conversar"
-          desc="Aberto a novos desafios em Análise de Dados e BI."
+          desc="Aberto a novos desafios em Engenharia de IA Aplicada e Automação."
         />
-        <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2">
+        <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--border)] lg:grid-cols-2">
           {items.map((i) => (
             <a
               key={i.label}
               href={i.href}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center justify-between bg-surface px-6 py-5 transition hover:bg-accent/5"
+              className="group flex items-center justify-between gap-3 bg-surface px-5 py-5 sm:px-6 transition hover:bg-accent/5"
             >
-              <div>
+              <div className="min-w-0">
                 <p className="eyebrow">{i.label}</p>
-                <p className="mt-1 font-mono text-sm font-medium">{i.value}</p>
+                <p className="mt-1 break-all font-mono text-sm font-medium">{i.value}</p>
               </div>
               <span className="text-accent transition group-hover:translate-x-1">
                 ↗
@@ -688,7 +731,7 @@ function Contact() {
 function Footer() {
   return (
     <footer className="border-t border-[var(--border)] py-8 text-center font-mono text-xs text-muted">
-      {"// "} © {new Date().getFullYear()} {profile.name} · Analista de Dados
+      {"// "} © {new Date().getFullYear()} {profile.name} · Engenheiro de IA Aplicada e Automação
     </footer>
   );
 }

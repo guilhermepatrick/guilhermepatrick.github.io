@@ -7,7 +7,7 @@ do Power BI** e plugá-los na landing page.
 
 ## 1. O que é o projeto
 
-Landing page / portfólio de Analista de Dados (Guilherme Patrick).
+Landing page / portfólio de Engenheiro de IA Aplicada e Automação (Guilherme Patrick).
 Galeria de projetos Power BI → clica no card → **modal abre o relatório
 embeddado** (iframe "Publicar na web" do Power BI Service).
 

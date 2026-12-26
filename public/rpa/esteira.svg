@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 382" width="1200" height="382" font-family="Inter, system-ui, sans-serif">
+<defs><radialGradient id="bg" cx="50%" cy="35%" r="85%"><stop offset="0%" stop-color="#13131c"/><stop offset="100%" stop-color="#0b0b12"/></radialGradient>
+<marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#9a9cb0"/></marker></defs>
+<rect width="1200" height="382" fill="url(#bg)"/>
+<text x="40" y="46" font-size="13" fill="#f6c177" font-family="monospace">// esteira_de_rpa_com_agentes</text>
+<text x="40" y="76" font-size="22" font-weight="800" fill="#e8e9f5">10 agentes levam o robô da demanda à produção — e o sustentam lá</text>
+<text x="40" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">1 · ENTENDER</text>
+<rect x="40" y="128" width="253" height="72" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="40" y="128" width="4" height="72" rx="2" fill="#7c93ff"/>
+<text x="58" y="154" font-size="15" font-weight="700" fill="#e8e9f5">Intake</text>
+<text x="58" y="175" font-size="12" fill="#9a9cb0">material da PO → briefing.json</text>
+<text x="58" y="194" font-size="12" fill="#9a9cb0">origem de cada campo</text>
+<rect x="40" y="214" width="253" height="72" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="40" y="214" width="4" height="72" rx="2" fill="#7c93ff"/>
+<text x="58" y="240" font-size="15" font-weight="700" fill="#e8e9f5">Discovery</text>
+<text x="58" y="261" font-size="12" fill="#9a9cb0">confronta briefing × realidade</text>
+<text x="58" y="280" font-size="12" fill="#9a9cb0">lacunas com evidência</text>
+<line x1="297" y1="158" x2="323" y2="158" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="329" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">2 · DECIDIR</text>
+<rect x="329" y="128" width="253" height="72" rx="12" fill="#16161f" stroke="#c4a7e7" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="329" y="128" width="4" height="72" rx="2" fill="#c4a7e7"/>
+<text x="347" y="154" font-size="15" font-weight="700" fill="#e8e9f5">Arquiteto</text>
+<text x="347" y="175" font-size="12" fill="#9a9cb0">idempotência · retry</text>
+<text x="347" y="194" font-size="12" fill="#9a9cb0">ADR antes de codar (gate)</text>
+<rect x="329" y="214" width="253" height="72" rx="12" fill="#16161f" stroke="#c4a7e7" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="329" y="214" width="4" height="72" rx="2" fill="#c4a7e7"/>
+<text x="347" y="240" font-size="15" font-weight="700" fill="#e8e9f5">Planner</text>
+<text x="347" y="261" font-size="12" fill="#9a9cb0">fases, horas, critério</text>
+<text x="347" y="280" font-size="12" fill="#9a9cb0">de pronto × orçamento</text>
+<line x1="586" y1="158" x2="612" y2="158" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="618" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">3 · CONSTRUIR</text>
+<rect x="618" y="128" width="253" height="72" rx="12" fill="#16161f" stroke="#f6c177" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="618" y="128" width="4" height="72" rx="2" fill="#f6c177"/>
+<text x="636" y="154" font-size="15" font-weight="700" fill="#e8e9f5">Mapper</text>
+<text x="636" y="175" font-size="12" fill="#9a9cb0">UIA / pywinauto · seletores</text>
+<text x="636" y="194" font-size="12" fill="#9a9cb0">teste de estabilidade</text>
+<rect x="618" y="214" width="253" height="72" rx="12" fill="#16161f" stroke="#f6c177" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="618" y="214" width="4" height="72" rx="2" fill="#f6c177"/>
+<text x="636" y="240" font-size="15" font-weight="700" fill="#e8e9f5">Dev · Test · Revisor</text>
+<text x="636" y="261" font-size="12" fill="#9a9cb0">padrão da casa · @Retry</text>
+<text x="636" y="280" font-size="12" fill="#9a9cb0">revisão adversarial</text>
+<line x1="875" y1="158" x2="901" y2="158" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="907" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">4 · OPERAR</text>
+<rect x="907" y="128" width="253" height="72" rx="12" fill="#16161f" stroke="#38e1d6" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="907" y="128" width="4" height="72" rx="2" fill="#38e1d6"/>
+<text x="925" y="154" font-size="15" font-weight="700" fill="#e8e9f5">Deploy</text>
+<text x="925" y="175" font-size="12" fill="#9a9cb0">checklist + disparo .ps1</text>
+<text x="925" y="194" font-size="12" fill="#9a9cb0">VMs do orquestrador</text>
+<rect x="907" y="214" width="253" height="72" rx="12" fill="#16161f" stroke="#38e1d6" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="907" y="214" width="4" height="72" rx="2" fill="#38e1d6"/>
+<text x="925" y="240" font-size="15" font-weight="700" fill="#e8e9f5">Suporte · Document</text>
+<text x="925" y="261" font-size="12" fill="#9a9cb0">triagem de falha em produção</text>
+<text x="925" y="280" font-size="12" fill="#9a9cb0">memória da esteira</text>
+<line x1="40" y1="320" x2="1160" y2="320" stroke="#9a9cb0" stroke-opacity="0.25"/>
+<text x="40" y="348" font-size="13" fill="#9a9cb0" font-family="monospace">+ 3 agentes especialistas por ERP (desktop e web) · robôs em produção em 5 VMs</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 498" width="1200" height="498" font-family="Inter, system-ui, sans-serif">
+<defs><radialGradient id="bg" cx="50%" cy="35%" r="85%"><stop offset="0%" stop-color="#13131c"/><stop offset="100%" stop-color="#0b0b12"/></radialGradient>
+<marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#9a9cb0"/></marker></defs>
+<rect width="1200" height="498" fill="url(#bg)"/>
+<text x="40" y="46" font-size="13" fill="#7c93ff" font-family="monospace">// 12_robôs_·_financeiro_&amp;_consórcio</text>
+<text x="40" y="76" font-size="22" font-weight="800" fill="#e8e9f5">Baixas, depósitos e cotas conciliados e registrados todo dia</text>
+<text x="40" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">CONSÓRCIO · NEWCON</text>
+<rect x="40" y="128" width="349" height="34" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="40" y="128" width="4" height="34" rx="2" fill="#7c93ff"/>
+<text x="58" y="151" font-size="14.5" font-weight="700" fill="#e8e9f5">Baixa de cotas (3 parceiros)</text>
+<rect x="40" y="176" width="349" height="34" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="40" y="176" width="4" height="34" rx="2" fill="#7c93ff"/>
+<text x="58" y="199" font-size="14.5" font-weight="700" fill="#e8e9f5">Cotas em atraso</text>
+<rect x="40" y="224" width="349" height="34" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="40" y="224" width="4" height="34" rx="2" fill="#7c93ff"/>
+<text x="58" y="247" font-size="14.5" font-weight="700" fill="#e8e9f5">Pix e cartão</text>
+<rect x="40" y="272" width="349" height="34" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="40" y="272" width="4" height="34" rx="2" fill="#7c93ff"/>
+<text x="58" y="295" font-size="14.5" font-weight="700" fill="#e8e9f5">Devolução de recursos</text>
+<rect x="40" y="320" width="349" height="34" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="40" y="320" width="4" height="34" rx="2" fill="#7c93ff"/>
+<text x="58" y="343" font-size="14.5" font-weight="700" fill="#e8e9f5">Propostas não pagas</text>
+<rect x="40" y="368" width="349" height="34" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="40" y="368" width="4" height="34" rx="2" fill="#7c93ff"/>
+<text x="58" y="391" font-size="14.5" font-weight="700" fill="#e8e9f5">Baixas diversas</text>
+<text x="425" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">ERP WEB · DEALERNET</text>
+<rect x="425" y="128" width="349" height="34" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="425" y="128" width="4" height="34" rx="2" fill="#7c93ff"/>
+<text x="443" y="151" font-size="14.5" font-weight="700" fill="#e8e9f5">Títulos cedidos a fundo</text>
+<rect x="425" y="176" width="349" height="34" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="425" y="176" width="4" height="34" rx="2" fill="#7c93ff"/>
+<text x="443" y="199" font-size="14.5" font-weight="700" fill="#e8e9f5">Títulos de CNH</text>
+<rect x="425" y="224" width="349" height="34" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="425" y="224" width="4" height="34" rx="2" fill="#7c93ff"/>
+<text x="443" y="247" font-size="14.5" font-weight="700" fill="#e8e9f5">Recebimento de depósitos</text>
+<rect x="425" y="272" width="349" height="34" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="425" y="272" width="4" height="34" rx="2" fill="#7c93ff"/>
+<text x="443" y="295" font-size="14.5" font-weight="700" fill="#e8e9f5">Limpeza de NF e-commerce</text>
+<text x="811" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">ERP DESKTOP · NBS</text>
+<rect x="811" y="128" width="349" height="34" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="811" y="128" width="4" height="34" rx="2" fill="#7c93ff"/>
+<text x="829" y="151" font-size="14.5" font-weight="700" fill="#e8e9f5">Depósitos</text>
+<line x1="40" y1="436" x2="1160" y2="436" stroke="#9a9cb0" stroke-opacity="0.25"/>
+<text x="40" y="464" font-size="13" fill="#9a9cb0" font-family="monospace">entrada: planilhas de e-mail, banco de dados e APIs · desktop por UIA, web por Selenium</text>
+</svg>

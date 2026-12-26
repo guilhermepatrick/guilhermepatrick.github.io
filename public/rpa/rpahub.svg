@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 468" width="1200" height="468" font-family="Inter, system-ui, sans-serif">
+<defs><radialGradient id="bg" cx="50%" cy="35%" r="85%"><stop offset="0%" stop-color="#13131c"/><stop offset="100%" stop-color="#0b0b12"/></radialGradient>
+<marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#9a9cb0"/></marker></defs>
+<rect width="1200" height="468" fill="url(#bg)"/>
+<text x="40" y="46" font-size="13" fill="#eb6f92" font-family="monospace">// rpahub_·_o_padrão_da_casa</text>
+<text x="40" y="76" font-size="22" font-weight="800" fill="#e8e9f5">Uma biblioteca, todos os robôs: o problema comum se resolve uma vez</text>
+<text x="40" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">ROBÔ</text>
+<rect x="40" y="128" width="253" height="72" rx="12" fill="#16161f" stroke="#7c93ff" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="40" y="128" width="4" height="72" rx="2" fill="#7c93ff"/>
+<text x="58" y="151" font-size="14.5" font-weight="700" fill="#e8e9f5">Regra de negócio</text>
+<text x="58" y="172" font-size="12" fill="#9a9cb0">só o que é específico</text>
+<text x="58" y="191" font-size="12" fill="#9a9cb0">do processo</text>
+<line x1="297" y1="148" x2="323" y2="148" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="329" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">AUTOMAÇÃO</text>
+<rect x="329" y="128" width="253" height="72" rx="12" fill="#16161f" stroke="#eb6f92" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="329" y="128" width="4" height="72" rx="2" fill="#eb6f92"/>
+<text x="347" y="151" font-size="14.5" font-weight="700" fill="#e8e9f5">WebAutomation</text>
+<text x="347" y="172" font-size="12" fill="#9a9cb0">Selenium + esperas</text>
+<text x="347" y="191" font-size="12" fill="#9a9cb0">inteligentes</text>
+<rect x="329" y="214" width="253" height="72" rx="12" fill="#16161f" stroke="#eb6f92" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="329" y="214" width="4" height="72" rx="2" fill="#eb6f92"/>
+<text x="347" y="237" font-size="14.5" font-weight="700" fill="#e8e9f5">WindowsAutomation</text>
+<text x="347" y="258" font-size="12" fill="#9a9cb0">pywinauto · UIA</text>
+<text x="347" y="277" font-size="12" fill="#9a9cb0">apps nativos (Delphi/VCL)</text>
+<rect x="329" y="300" width="253" height="72" rx="12" fill="#16161f" stroke="#eb6f92" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="329" y="300" width="4" height="72" rx="2" fill="#eb6f92"/>
+<text x="347" y="323" font-size="14.5" font-weight="700" fill="#e8e9f5">DesktopAutomation</text>
+<text x="347" y="344" font-size="12" fill="#9a9cb0">imagem + OCR Tesseract</text>
+<text x="347" y="363" font-size="12" fill="#9a9cb0">onde não há seletor</text>
+<line x1="586" y1="148" x2="612" y2="148" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="618" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">CONTRATO</text>
+<rect x="618" y="128" width="253" height="72" rx="12" fill="#16161f" stroke="#c4a7e7" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="618" y="128" width="4" height="72" rx="2" fill="#c4a7e7"/>
+<text x="636" y="151" font-size="14.5" font-weight="700" fill="#e8e9f5">communication</text>
+<text x="636" y="172" font-size="12" fill="#9a9cb0">status no orquestrador</text>
+<text x="636" y="191" font-size="12" fill="#9a9cb0">ciclo de vida padrão</text>
+<rect x="618" y="214" width="253" height="72" rx="12" fill="#16161f" stroke="#c4a7e7" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="618" y="214" width="4" height="72" rx="2" fill="#c4a7e7"/>
+<text x="636" y="237" font-size="14.5" font-weight="700" fill="#e8e9f5">@Retry · logger</text>
+<text x="636" y="258" font-size="12" fill="#9a9cb0">resiliência a falha de rede</text>
+<text x="636" y="277" font-size="12" fill="#9a9cb0">log no mesmo formato</text>
+<line x1="875" y1="148" x2="901" y2="148" stroke="#9a9cb0" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="907" y="116" font-size="11" fill="#9a9cb0" font-family="monospace" letter-spacing="1">SISTEMAS</text>
+<rect x="907" y="128" width="253" height="34" rx="12" fill="#16161f" stroke="#38e1d6" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="907" y="128" width="4" height="34" rx="2" fill="#38e1d6"/>
+<text x="925" y="151" font-size="14.5" font-weight="700" fill="#e8e9f5">ERPs desktop e web</text>
+<rect x="907" y="176" width="253" height="34" rx="12" fill="#16161f" stroke="#38e1d6" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="907" y="176" width="4" height="34" rx="2" fill="#38e1d6"/>
+<text x="925" y="199" font-size="14.5" font-weight="700" fill="#e8e9f5">CRM e BPM</text>
+<rect x="907" y="224" width="253" height="34" rx="12" fill="#16161f" stroke="#38e1d6" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="907" y="224" width="4" height="34" rx="2" fill="#38e1d6"/>
+<text x="925" y="247" font-size="14.5" font-weight="700" fill="#e8e9f5">portais fiscais</text>
+<rect x="907" y="272" width="253" height="34" rx="12" fill="#16161f" stroke="#38e1d6" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="907" y="272" width="4" height="34" rx="2" fill="#38e1d6"/>
+<text x="925" y="295" font-size="14.5" font-weight="700" fill="#e8e9f5">planilhas e e-mail</text>
+<line x1="40" y1="406" x2="1160" y2="406" stroke="#9a9cb0" stroke-opacity="0.25"/>
+<text x="40" y="434" font-size="13" fill="#9a9cb0" font-family="monospace">pip install via git · versão única importada por todo o parque</text>
+</svg>

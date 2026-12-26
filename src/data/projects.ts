@@ -27,9 +27,9 @@ export const projects: Project[] = [
     description:
       "Dashboard Gerencial de Suprimentos: painel de gestão completa para análise nos níveis diretoria, gerência e comprador, com o objetivo de identificar gargalos operacionais e apoiar a gestão de estratégia. Consolida ordens de compra, cotações, prazos (PME/PMP), SLA, cost saving e TCO a partir do ERP, com drill-down por área e comprador.",
     kpis: [
-      { label: "Economia gerada", value: "R$ 2,4M" },
+      { label: "Indicador de saving", value: "R$ 2,4M" },
       { label: "Tempo de atendimento", value: "13 dias" },
-      { label: "Volume gerido", value: "R$ 27M" },
+      { label: "Volume de compras", value: "R$ 27M" },
     ],
     stack: ["Power BI", "SQL Server", "DAX", "Power Query"],
     accent: "from-cyan-500/15 to-blue-700/10",
@@ -45,8 +45,8 @@ export const projects: Project[] = [
     description:
       "Análise operacional das horas de carregamento na fábrica, integrando apontamentos de produção. Identifica gargalos por turno, ociosidade de equipamentos e produtividade — base para otimização da capacidade e redução de tempo improdutivo.",
     kpis: [
-      { label: "Horas analisadas", value: "48k+" },
-      { label: "Redução ociosidade", value: "-18%" },
+      { label: "Horas apontadas", value: "48k+" },
+      { label: "Variação da ociosidade", value: "-18%" },
       { label: "Turnos monitorados", value: "3" },
     ],
     stack: ["Power BI", "SQL Server", "DAX"],

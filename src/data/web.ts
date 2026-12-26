@@ -15,6 +15,22 @@ export type WebProject = {
 
 export const webProjects: WebProject[] = [
   {
+    id: "colab-mineracao-circular",
+    title: "Colab Mineração Circular",
+    category: "Plataforma Web · Vale e UFMG",
+    summary:
+      "Plataforma do Colab Mineração Circular, realização da Vale e da UFMG. Iniciei o projeto pelo IEBT: site institucional, login e observatório com gráficos.",
+    kpis: [
+      { label: "Site institucional", value: "Next.js" },
+      { label: "Plataforma", value: "Supabase" },
+      { label: "Observatório", value: "Gráficos" },
+    ],
+    stack: ["Next.js", "Supabase"],
+    accent: "from-teal-500/15 to-emerald-700/10",
+    preview: "/web/colab-mineracao-circular-preview.webp",
+    href: "https://www.colabmineracaocircular.org.br/",
+  },
+  {
     id: "andre-tenorio",
     title: "André Tenório — Landing Page",
     category: "Landing Page · Captação de Leads",
@@ -29,5 +45,21 @@ export const webProjects: WebProject[] = [
     accent: "from-amber-500/15 to-orange-700/10",
     preview: "/web/andre-tenorio-preview.webp",
     href: "https://oandretenorio.com.br/",
+  },
+  {
+    id: "quimera-tattoo",
+    title: "Quimera Tattoo — Loja Online",
+    category: "E-commerce · Estúdio de Tatuagem",
+    summary:
+      "Site e loja do Quimera Tattoo Estúdio (Savassi, BH): catálogo, orçamentos e agendamento, checkout transparente no Mercado Pago (Pix, cartão e boleto) com webhook anti-replay, frete e etiqueta pelo Melhor Envio e painel único de pedidos com notificações de venda.",
+    kpis: [
+      { label: "Pagamento", value: "Mercado Pago" },
+      { label: "Frete + etiqueta", value: "Melhor Envio" },
+      { label: "Postgres · NextAuth", value: "Prisma" },
+    ],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Prisma", "PostgreSQL", "NextAuth", "Docker"],
+    accent: "from-red-500/15 to-rose-800/10",
+    preview: "/web/quimera-tattoo-preview.webp",
+    href: "https://quimera.uaimind.com.br/",
   },
 ];

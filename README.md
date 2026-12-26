@@ -1,6 +1,6 @@
 # Currículo BI — Guilherme Patrick
 
-Landing page / portfólio de Analista de Dados. Next.js 16 + Tailwind v4.
+Landing page / portfólio de IA Aplicada e Automação. Next.js 16 + Tailwind v4.
 Galeria de projetos Power BI → clique no card → modal abre o relatório
 embeddado (iframe "Publicar na web" do Power BI Service).
 
@@ -15,7 +15,8 @@ npm run dev      # http://localhost:3000
 
 - **Perfil / skills / experiência** → `src/data/profile.ts`
 - **Projetos (cards + embed)** → `src/data/projects.ts`
-- **CV PDF** → `public/Guilherme-Patrick-CV.pdf`
+- **Projetos de IA (cards + galeria)** → `src/data/ai.ts` (capas SVG em `public/<projeto>/`)
+- **CV PDF** → `node scripts/gen-cv.mjs` (gera `public/Guilherme-Patrick-CV.pdf` a partir de `profile.ts`)
 
 ## Plugar dashboards do Power BI (o ponto principal)
 

@@ -1,7 +1,7 @@
 ### Olá Mundo! 👋
 
 Sou apaixonado por tecnologia e pelas soluções incríveis que ela pode criar!  
-Formado em **Desenvolvimento Web pela Trybe** e cursando **Análise e Desenvolvimento de Sistemas na PUC Minas**.  
+Formado em **Análise e Desenvolvimento de Sistemas pela PUC Minas** e em **Desenvolvimento Web pela Trybe**.  
 Fundador da **UAIMiND** — empresa focada em soluções de Inteligência Artificial personalizadas para seu negócio  
 Tenho experiência com **liderança de equipes**, **comunicação estratégica** e **desenvolvimento de projetos tecnológicos**, unindo **IA**, **dados** e **software**.
 
